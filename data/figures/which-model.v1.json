@@ -1,7 +1,7 @@
 {
   "id": "which-model-v1",
   "version": 1,
-  "fetchedAt": "2026-11-01",
+  "fetchedAt": "2026-12-02",
   "sourceUrl": "https://openrouter.ai/api/v1/models",
   "benchmark": "Artificial Analysis indices as published on the OpenRouter model catalog.",
   "priceBasis": "Uncached prompt and completion, USD per token. When the catalog publishes a long-prompt override and the input length meets its minimum, that rate is used. Cache reads, batch rates, and web search are not in the cost.",
@@ -20,7 +20,7 @@
       "promptPerToken": 0.000004,
       "completionPerToken": 0.00002,
       "longContext": null,
-      "intelligenceIndex": 58.4,
+      "intelligenceIndex": 59.1,
       "codingIndex": null,
       "agenticIndex": null
     },
@@ -38,9 +38,9 @@
       "promptPerToken": 0.000005,
       "completionPerToken": 0.000025,
       "longContext": null,
-      "intelligenceIndex": null,
-      "codingIndex": 78,
-      "agenticIndex": 56.5
+      "intelligenceIndex": 44.2,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "anthropic/claude-sonnet-5.5",
@@ -56,7 +56,7 @@
       "promptPerToken": 0.000002,
       "completionPerToken": 0.00001,
       "longContext": null,
-      "intelligenceIndex": 54.2,
+      "intelligenceIndex": 54.7,
       "codingIndex": null,
       "agenticIndex": null
     },
@@ -74,9 +74,9 @@
       "promptPerToken": 0.00001,
       "completionPerToken": 0.00005,
       "longContext": null,
-      "intelligenceIndex": 49.7,
-      "codingIndex": 80.7,
-      "agenticIndex": 57.2
+      "intelligenceIndex": 50,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "openai/gpt-6-astra",
@@ -97,8 +97,8 @@
         "completionPerToken": 0.000075
       },
       "intelligenceIndex": 56.9,
-      "codingIndex": 76.9,
-      "agenticIndex": 51
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "openai/gpt-6.1-sol",
@@ -118,7 +118,7 @@
         "promptPerToken": 0.000004,
         "completionPerToken": 0.000015
       },
-      "intelligenceIndex": 54.5,
+      "intelligenceIndex": 54.7,
       "codingIndex": null,
       "agenticIndex": null
     },
@@ -133,16 +133,16 @@
         "text"
       ],
       "tools": true,
-      "promptPerToken": 0.000004,
-      "completionPerToken": 0.00002,
+      "promptPerToken": 0.000005,
+      "completionPerToken": 0.00003,
       "longContext": {
         "minPromptTokens": 272000,
-        "promptPerToken": 0.000008,
-        "completionPerToken": 0.00003
+        "promptPerToken": 0.00001,
+        "completionPerToken": 0.000045
       },
       "intelligenceIndex": null,
-      "codingIndex": 78.3,
-      "agenticIndex": 47.4
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "openai/gpt-5.6-terra",
@@ -162,9 +162,9 @@
         "promptPerToken": 0.000004,
         "completionPerToken": 0.000018
       },
-      "intelligenceIndex": null,
-      "codingIndex": 76.7,
-      "agenticIndex": 43.2
+      "intelligenceIndex": 32.2,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "openai/gpt-6-luna",
@@ -184,7 +184,7 @@
         "promptPerToken": 2e-7,
         "completionPerToken": 7.5e-7
       },
-      "intelligenceIndex": 27.8,
+      "intelligenceIndex": 27.9,
       "codingIndex": null,
       "agenticIndex": null
     },
@@ -206,14 +206,14 @@
         "promptPerToken": 4e-7,
         "completionPerToken": 0.0000018
       },
-      "intelligenceIndex": null,
-      "codingIndex": 71.4,
-      "agenticIndex": 42.1
+      "intelligenceIndex": 23.8,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "x-ai/grok-4.7",
       "name": "Grok 4.7",
-      "provider": "SpaceXAI",
+      "provider": "SpaceXSI",
       "contextLength": 500000,
       "inputModalities": [
         "text",
@@ -228,14 +228,14 @@
         "promptPerToken": 0.000004,
         "completionPerToken": 0.000012
       },
-      "intelligenceIndex": 35,
+      "intelligenceIndex": 35.4,
       "codingIndex": null,
       "agenticIndex": null
     },
     {
       "id": "x-ai/grok-4.6",
       "name": "Grok 4.6",
-      "provider": "SpaceXAI",
+      "provider": "SpaceXSI",
       "contextLength": 500000,
       "inputModalities": [
         "text",
@@ -250,9 +250,9 @@
         "promptPerToken": 0.000004,
         "completionPerToken": 0.000012
       },
-      "intelligenceIndex": null,
-      "codingIndex": 76.8,
-      "agenticIndex": 53
+      "intelligenceIndex": 31,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "google/gemini-3.8-flash",
@@ -270,9 +270,9 @@
       "promptPerToken": 8.25e-7,
       "completionPerToken": 0.000004125,
       "longContext": null,
-      "intelligenceIndex": 30.5,
-      "codingIndex": 76.3,
-      "agenticIndex": 40.2
+      "intelligenceIndex": 30.7,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "deepseek/deepseek-v4.1-flash",
@@ -284,8 +284,8 @@
         "image"
       ],
       "tools": true,
-      "promptPerToken": 4.5e-8,
-      "completionPerToken": 5e-7,
+      "promptPerToken": 5.1e-8,
+      "completionPerToken": 5.67e-7,
       "longContext": null,
       "intelligenceIndex": null,
       "codingIndex": null,
@@ -300,12 +300,12 @@
         "text"
       ],
       "tools": true,
-      "promptPerToken": 9.1e-8,
-      "completionPerToken": 1.82e-7,
+      "promptPerToken": 1.2e-7,
+      "completionPerToken": 1.7e-7,
       "longContext": null,
       "intelligenceIndex": null,
-      "codingIndex": 56.2,
-      "agenticIndex": 22.2
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "deepseek/deepseek-v4-pro-0813",
@@ -316,12 +316,12 @@
         "text"
       ],
       "tools": true,
-      "promptPerToken": 1.15e-7,
-      "completionPerToken": 0.000004,
+      "promptPerToken": 1.11e-7,
+      "completionPerToken": 0.0000043,
       "longContext": null,
       "intelligenceIndex": 23.1,
-      "codingIndex": 68.8,
-      "agenticIndex": 41.3
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "deepseek/deepseek-v4-pro",
@@ -332,12 +332,12 @@
         "text"
       ],
       "tools": true,
-      "promptPerToken": 0.0000016,
-      "completionPerToken": 0.0000032,
+      "promptPerToken": 8.88188e-7,
+      "completionPerToken": 0.0000015082,
       "longContext": null,
-      "intelligenceIndex": null,
-      "codingIndex": 59.4,
-      "agenticIndex": 26.3
+      "intelligenceIndex": 20.8,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "moonshotai/kimi-k3",
@@ -351,11 +351,11 @@
       ],
       "tools": true,
       "promptPerToken": 1.92e-7,
-      "completionPerToken": 0.000015,
+      "completionPerToken": 0.000016,
       "longContext": null,
       "intelligenceIndex": 17.4,
-      "codingIndex": 72,
-      "agenticIndex": 29.3
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "qwen/qwen3.8-max-0902",
@@ -371,27 +371,27 @@
       "promptPerToken": 0.000002,
       "completionPerToken": 0.000006,
       "longContext": null,
-      "intelligenceIndex": 33.6,
-      "codingIndex": 76.2,
-      "agenticIndex": 56
+      "intelligenceIndex": 33.7,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "qwen/qwen3.8-27b",
       "name": "Qwen3.8 27B",
       "provider": "Qwen",
-      "contextLength": 1000000,
+      "contextLength": 1024000,
       "inputModalities": [
         "text",
         "image",
         "video"
       ],
       "tools": true,
-      "promptPerToken": 1.5e-7,
-      "completionPerToken": 0.000001875,
+      "promptPerToken": 6e-8,
+      "completionPerToken": 0.00000196,
       "longContext": null,
       "intelligenceIndex": 20.1,
-      "codingIndex": 68.1,
-      "agenticIndex": 45.8
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "z-ai/glm-5.3",
@@ -402,12 +402,12 @@
         "text"
       ],
       "tools": true,
-      "promptPerToken": 8e-8,
-      "completionPerToken": 0.0000036,
+      "promptPerToken": 6.99e-8,
+      "completionPerToken": 0.0000014,
       "longContext": null,
-      "intelligenceIndex": 31.7,
-      "codingIndex": 74.8,
-      "agenticIndex": 53.1
+      "intelligenceIndex": 31.6,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "z-ai/glm-5.3-flash",
@@ -420,18 +420,18 @@
         "video"
       ],
       "tools": true,
-      "promptPerToken": 2.85e-8,
-      "completionPerToken": 9.23e-8,
+      "promptPerToken": 1.5e-7,
+      "completionPerToken": 5e-7,
       "longContext": null,
-      "intelligenceIndex": 27.8,
-      "codingIndex": 71.5,
-      "agenticIndex": 50.9
+      "intelligenceIndex": 27.7,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "xiaomi/mimo-v2.6-pro",
       "name": "MiMo-V2.6-Pro",
       "provider": "Xiaomi",
-      "contextLength": 1050000,
+      "contextLength": 1048576,
       "inputModalities": [
         "text",
         "image",
@@ -450,7 +450,7 @@
       "id": "xiaomi/mimo-v2.6-flash",
       "name": "MiMo-V2.6-Flash",
       "provider": "Xiaomi",
-      "contextLength": 1050000,
+      "contextLength": 1048576,
       "inputModalities": [
         "text",
         "image",
@@ -461,7 +461,7 @@
       "promptPerToken": 1.4e-7,
       "completionPerToken": 2.8e-7,
       "longContext": null,
-      "intelligenceIndex": 26.7,
+      "intelligenceIndex": 26.8,
       "codingIndex": null,
       "agenticIndex": null
     },
@@ -481,8 +481,8 @@
       "completionPerToken": 0.00000425,
       "longContext": null,
       "intelligenceIndex": null,
-      "codingIndex": 72.2,
-      "agenticIndex": 43.2
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "minimax/minimax-m3",
@@ -498,9 +498,9 @@
       "promptPerToken": 3e-7,
       "completionPerToken": 0.0000012,
       "longContext": null,
-      "intelligenceIndex": 18.7,
-      "codingIndex": 58.6,
-      "agenticIndex": 29.5
+      "intelligenceIndex": 19,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "mistralai/mistral-medium-3-5",
@@ -516,9 +516,9 @@
       "promptPerToken": 0.0000015,
       "completionPerToken": 0.0000075,
       "longContext": null,
-      "intelligenceIndex": null,
-      "codingIndex": 46.9,
-      "agenticIndex": 7
+      "intelligenceIndex": 4.6,
+      "codingIndex": null,
+      "agenticIndex": null
     },
     {
       "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -529,12 +529,12 @@
         "text"
       ],
       "tools": true,
-      "promptPerToken": 6e-7,
-      "completionPerToken": 0.0000024,
+      "promptPerToken": 5e-7,
+      "completionPerToken": 0.00000215,
       "longContext": null,
       "intelligenceIndex": 11.8,
-      "codingIndex": 49.3,
-      "agenticIndex": 20.1
+      "codingIndex": null,
+      "agenticIndex": null
     }
   ]
 }
