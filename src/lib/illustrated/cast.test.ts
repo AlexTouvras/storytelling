@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { regroupPose, shareOf, type CastMember } from "@/lib/illustrated/cast";
+import { cameraFrame, regroupPose, shareOf, type CastMember } from "@/lib/illustrated/cast";
 
 const GROUPS = ["petrol", "diesel", "hybrid", "electric"] as const;
 
@@ -44,6 +44,17 @@ describe("illustrated cast", () => {
     const petrol = regroupPose(members.find((member) => member.fields.fuel === "petrol")!, members, 1, layout);
     const electric = regroupPose(members.find((member) => member.fields.fuel === "electric")!, members, 1, layout);
     expect(electric.x).toBeGreaterThan(petrol.x);
+  });
+
+  it("opens on one drawing and then returns to the whole stage", () => {
+    const focus = { x: 0.9, y: 0.6, scale: 1, rotate: 0, opacity: 1 };
+    const close = cameraFrame(0, focus, 4, 0.36);
+    const back = cameraFrame(1, focus, 4, 0.36);
+    expect(close.scale).toBe(4);
+    expect(close.x + focus.x * close.scale).toBeCloseTo(0.5, 5);
+    expect(back.scale).toBe(1);
+    expect(back.x).toBe(0);
+    expect(back.y).toBe(0);
   });
 
   it("reads the plate from the table", () => {

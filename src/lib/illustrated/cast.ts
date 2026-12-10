@@ -137,3 +137,27 @@ export function shareOf(members: readonly CastMember[], field: string, value: st
   const n = members.filter((member) => String(member.fields[field]) === value).length;
   return n / members.length;
 }
+
+export type CameraFrame = {
+  /** 1 is the whole stage. Larger values hold on one drawing. */
+  scale: number;
+  /** Translation of the stage origin, in stage widths and heights. */
+  x: number;
+  y: number;
+};
+
+/**
+ * Hold on one drawing, then pull back to the whole stage.
+ *
+ * `progress` 0 centers `focus` at scale `close`. By `until`, the transform is
+ * identity, so the later motion of the cast is not fighting the camera.
+ */
+export function cameraFrame(progress: number, focus: Pose, close: number, until: number): CameraFrame {
+  const open = smoothstep(progress / Math.max(until, 0.001));
+  const scale = lerp(close, 1, open);
+  return {
+    scale,
+    x: lerp(0.5 - focus.x * close, 0, open),
+    y: lerp(0.46 - focus.y * close, 0, open),
+  };
+}
