@@ -11,6 +11,8 @@ The system combines evidence, analytical models, narrative structure, and intera
 
 **Reference story:** *When Rates Rise* — Where should a portfolio manager cut?
 
+The picture is a world the numbers live in (a street of houses, not a chart beside the words). The bar is [Bucharest's Traffic Jam](https://cars.interrobang.ro/). Craft rules: `docs/STORY_GRAMMAR.md`.
+
 ```text
                  INTERACTIVE
                DECISION STORYTELLING

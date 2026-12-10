@@ -78,6 +78,21 @@ Found by a reader on a phone and a laptop after the film shipped. None of these 
 3. **Words are a subtitle, two lines at a time.** A beat's paragraphs play as cues (`subtitleCues`): one sentence, or two lines, centred at the bottom. Scroll advances the cue. The picture takes the frame above that band on every width, including the phone, so a paragraph never covers the illustration and the illustration is not shrunk to fit one. On a phone the picture still holds while the beat's first line is read (`phoneMomentAt`), then plays above the same subtitle. (First tried: measuring the tallest beat and ending the picture above it. The reader rejected it: the graph lost too much to the text. Stacking the whole paragraph at the bottom did the same thing.)
 4. **Cross-fade text in turn, not together.** Two labels in the same place fade one out, then the other in. Otherwise the middle frame shows both.
 
+## Craft bar for a case
+
+Set 2026-12-10 from [Bucharest's Traffic Jam](https://cars.interrobang.ro/). A case is not a chart with a caption. The picture is a world, and the numbers are objects in it.
+
+1. **The same objects are the data.** A house is a loan. It does not get replaced by a dot when the camera moves.
+2. **Scroll reorganizes those objects.** Fixed houses stay parked. Floating houses drive. The curb is the teaching line.
+3. **A plate states the number** in the world, large enough to read without the chart.
+4. **A chapter mark travels** with the reader. It names the part, not the instruction.
+5. **Words sit on the picture** as a short card. The essay is not a page that comes first.
+6. **The reader can move an assumption** and watch the same world change.
+
+Taken from that site: the world, the plate, the travelling chapter mark, the card on the picture, the thing you can operate. Left there: the hand-drawn cars, the paper palette, the city, and the dataset. Orbit's cases stay on their own evidence.
+
+`when-rates-rise` is the first case on this bar (`draw-street.ts`). The cut-off film and the grid film are still chart stages.
+
 ## Next story rule
 
 Before adding a new visualId, ask: can an existing grammar object + stage config express the beat? Only register a new visual when the metaphor cannot share the spine/field. A new shot still gets its own decision spec; it inherits the craft rules above and does not inherit the landing’s metaphor.

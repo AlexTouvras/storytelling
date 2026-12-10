@@ -44,7 +44,7 @@ export function rateCopyFor(beat: number, model: FieldModel): RateCopy {
         title: "This one still has room.",
         paragraphs: [
           `Loan ${featured.id} is one floating-rate mortgage in the model, with ${balance} still unpaid. ${income} comes in each month. Essentials take their share, the payment is ${paymentBefore}, and ${bufferBefore} is left. That remainder is the buffer.`,
-          "The dot is this loan. Left means less residual income. The line you are moving toward is the teaching cut: under 6% of income left. This loan is still to the right of it.",
+          "The house is this loan. It stands on the street with the other mortgages. The curb it is driving toward is the teaching cut: under 6% of income left. This loan is still on the side with room.",
         ],
         kind: "modelled",
       };
@@ -54,7 +54,7 @@ export function rateCopyFor(beat: number, model: FieldModel): RateCopy {
         title: "The payment eats the buffer.",
         paragraphs: [
           `A 300 basis point rise is three percentage points on the coupon. Only this loan’s rate changes. The payment moves from ${paymentBefore} to ${paymentAfter}. Essentials and income stay put, so the buffer is what shrinks.`,
-          "Nothing abstract was added to the household. Euros that used to be left over now go to the mortgage. When the dot crosses the line, residual income is under 6%.",
+          "Nothing abstract was added to the household. Euros that used to be left over now go to the mortgage. When this house crosses the curb, residual income is under 6%.",
         ],
         kind: "modelled",
       };
@@ -63,8 +63,8 @@ export function rateCopyFor(beat: number, model: FieldModel): RateCopy {
         kicker: "Seed 42 · modelled book",
         title: "Now the rest of the book.",
         paragraphs: [
-          "That loan is one name. The cloud is 2,000 amortising mortgages, generated from a fixed seed so the same picture can be replayed. About 35% of unpaid balance is floating. In this model the largest balances are made floating first — a choice, not a census.",
-          "Across is residual income, more room to the right. Up is unpaid balance, so larger loans sit higher. Cyan is a fixed coupon. Violet can still reprice. The line is still 6% of income left.",
+          "That loan is one name. The street is 2,000 amortising mortgages, generated from a fixed seed so the same picture can be replayed. About 35% of unpaid balance is floating. In this model the largest balances are made floating first — a choice, not a census.",
+          "Houses are parked by how much is left, less room to the left. A cyan roof is a fixed coupon. A violet roof can still reprice. The curb is still 6% of income left.",
         ],
         kind: "modelled",
       };
@@ -73,7 +73,7 @@ export function rateCopyFor(beat: number, model: FieldModel): RateCopy {
         kicker: "Fixed coupons do not move",
         title: "Only the floating loans travel.",
         paragraphs: [
-          "The same 300 basis point shock now hits every floating loan. Fixed coupons stay on their old payment, which is why the cyan dots do not move. A parallel rate move is not a parallel risk move.",
+          "The same 300 basis point shock now hits every floating loan. Fixed coupons stay on their old payment, which is why the cyan roofs stay parked. A parallel rate move is not a parallel risk move.",
           `The share of balances under the line goes from ${thinBefore} to ${thinAfter}. Most of the book is still fine. The useful question is which balances crossed, and whether “thin” is already the right watchlist.`,
         ],
         kind: "modelled",
@@ -84,7 +84,7 @@ export function rateCopyFor(beat: number, model: FieldModel): RateCopy {
         title: "This is the sleeve.",
         paragraphs: [
           "Thin on its own mixes two kinds of loan. Some were already short of room and are fixed: this hike does not change their payment. The balances that matter for a rate shock are the ones that can still reprice and are already under the line.",
-          `In this book that sleeve is ${sleeve} of unpaid principal. The dimmed dots are outside it. What stays bright is the watchlist.`,
+          `In this book that sleeve is ${sleeve} of unpaid principal. The dimmed houses are outside it. What stays lit is the watchlist.`,
         ],
         kind: "modelled",
       };

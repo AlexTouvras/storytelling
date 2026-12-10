@@ -4,6 +4,7 @@ import { memo, useEffect, useRef } from "react";
 import type { FieldModel } from "@/lib/sim/book-field";
 import type { FilmFrame } from "@/components/film/frame";
 import { drawField } from "@/components/film/draw-field";
+import { drawStreet } from "@/components/film/draw-street";
 
 type Props = {
   model: FieldModel;
@@ -16,6 +17,8 @@ type Props = {
     featured: FieldModel["featured"],
     reduced: boolean,
   ) => FilmFrame;
+  /** `street` draws the book as houses. The scatter stays the lab picture. */
+  mode?: "scatter" | "street";
   className?: string;
 };
 
@@ -37,6 +40,7 @@ export const LoanField = memo(function LoanField({
   reducedRef,
   frame,
   frameAtProgress,
+  mode = "scatter",
   className,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -68,10 +72,12 @@ export const LoanField = memo(function LoanField({
         frameAtProgress?.(progressRef?.current ?? 0, model.featured, reduced);
       if (!next) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawField(ctx, cssW, cssH, model, next, {
+      const motion = {
         time: (now - started) / 1000,
         life: reduced ? 0 : 1,
-      });
+      };
+      if (mode === "street") drawStreet(ctx, cssW, cssH, model, next, motion);
+      else drawField(ctx, cssW, cssH, model, next, motion);
     };
 
     let raf = 0;
@@ -89,7 +95,7 @@ export const LoanField = memo(function LoanField({
       observer.disconnect();
       window.removeEventListener("resize", onResize);
     };
-  }, [model, progressRef, reducedRef, frame, frameAtProgress]);
+  }, [model, progressRef, reducedRef, frame, frameAtProgress, mode]);
 
   return (
     <canvas
