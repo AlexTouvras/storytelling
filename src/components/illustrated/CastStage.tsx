@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/lib/prefers-reduced-motion";
-import { cameraFrame, clamp01, type CastMember, type Pose } from "@/lib/illustrated/cast";
+import { cameraFrame, clamp01, columnCenter, percentOf, type CastMember, type Pose } from "@/lib/illustrated/cast";
 
 export type CastPlate = { value: string; unit: string };
 
@@ -19,6 +19,11 @@ type Props = {
    * stage is the whole street again.
    */
   focus?: { id: string; scale: number; until: number };
+  /**
+   * Once `progress` passes `from`, each group gets a label at its column.
+   * The percent is the share of `members`, the same number the cars parked into.
+   */
+  labels?: { from: number; field: string; groups: readonly string[] };
 };
 
 function useProgress(track: React.RefObject<HTMLDivElement | null>, reduced: boolean) {
@@ -55,7 +60,7 @@ function useProgress(track: React.RefObject<HTMLDivElement | null>, reduced: boo
  * Sticky stage for a cast. The drawings are the rows. Scroll only changes
  * the pose function's progress.
  */
-export function CastStage({ members, poseAt, draw, plate, chapters, drawingWidth = 52, focus }: Props) {
+export function CastStage({ members, poseAt, draw, plate, chapters, drawingWidth = 52, focus, labels }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
   const progress = useProgress(trackRef, reduced);
@@ -141,6 +146,22 @@ export function CastStage({ members, poseAt, draw, plate, chapters, drawingWidth
             ))}
           </div>
         </div>
+
+        {labels && progress >= labels.from ? (
+          <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30">
+            {labels.groups.map((group, index) => (
+              <div
+                key={group}
+                data-testid="cast-label"
+                className="absolute -translate-x-1/2 border-2 border-[#1c1a17] bg-white px-2 py-1 text-center text-[#1c1a17] shadow-[3px_3px_0_#1c1a17]"
+                style={{ left: `${columnCenter(index, labels.groups.length) * 100}%` }}
+              >
+                <p className="font-display text-lg font-semibold leading-none">{percentOf(members, labels.field, group)}%</p>
+                <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em]">{group}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
 
         {shown ? (
           <div className="pointer-events-none absolute left-1/2 top-16 z-30 w-[min(88vw,20rem)] -translate-x-1/2 -rotate-1">
