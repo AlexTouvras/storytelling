@@ -21,7 +21,8 @@
 | Visual allowlist | `src/stories/schemas/visualAllowlist.ts` | Per-visual states |
 | Evidence Pack v2 | `data/figures/when-rates-rise.v2.json` | Frozen modeled + observed |
 | Sims | `src/lib/sim/rate-buffer-book.ts` | Calibrated thin cutoff 6% |
-| Directed film (Rates) | `src/components/film/RateFilm.tsx` · `/stories/when-rates-rise/film` | Scroll-scrubbed loan field |
+| Directed film (Rates) | `src/components/film/RateFilm.tsx` · `/stories/when-rates-rise/film` | Scroll-scrubbed loan field. Not an illustrated cast. |
+| Illustrated cast | `src/lib/illustrated/cast.ts` · `DrawnCar` · `/lab/cast` | One drawing per row. Scroll regroups the drawings by a field. The plate states a share of the table. |
 | Directed film (Cut-off) | `src/components/film/CutoffFilm.tsx` · `/stories/where-should-the-cutoff-sit/film` | App PD field + gate; evidence from frozen pack |
 | Cut-off horizon chart | `src/components/film/CutoffHorizonChart.tsx` in `CutoffInstrument` | Frozen OOT frontier (approval + bad vs PD cut) + live gate dots from cloud stats |
 | Animation craft layer | `src/components/film/craft.ts` | Per-mark life, camera creep, arrival order, lead/lag, `weight × zoom^0.35`. Pure, seeded by mark id; the host loop supplies `time` and a `life` amount that is 0 under reduced motion. |
@@ -189,3 +190,4 @@
 | 2026-10-05 | The job picker has fifteen tabs | Summarizing, chat, translation, support, code review, code quality, drafting, agents, and image reading sit beside the original six. Each tab is a hypothetical workload on a published index. Opening picks: chat and translation to MiMo-V2.6-Flash, drafting to Opus 5.5, code quality to Gemini 3.8 Flash while Fable still leads the coding index |
 | 2026-10-28 | Work topics sit at the front of the picker | Data storytelling, analytics, data engineering, dashboards, data quality, metric design, and evidence. A long warehouse schema fits GLM 5.3. A decision narrative fits Sonnet, with Opus still leading the intelligence index. An evidence pack of 80k tokens still admits a 262k window |
 | 2026-10-28 | Work topics are on the live desk | Storytelling `main` `9193ae3` dispatched storytelling-sync. Orbit committed `630fc93` and Vercel production succeeded. The page stays off `LISTED_SLUGS` |
+| 2026-12-10 | A case is drawings bound to rows | Restyling the rate film into houses was the wrong layer and was reverted. The engine piece is an illustrated cast: `regroupPose` moves each drawing from a stable road lane into the column of a field, and `shareOf` is the only plate. The lab is `/lab/cast` with an illustrative 36-row sample. Illustration quality is still the open gap: `DrawnCar` is the first drawing that can be swapped without changing the binding. |

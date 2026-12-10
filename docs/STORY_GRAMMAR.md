@@ -78,6 +78,10 @@ Found by a reader on a phone and a laptop after the film shipped. None of these 
 3. **Words are a subtitle, two lines at a time.** A beat's paragraphs play as cues (`subtitleCues`): one sentence, or two lines, centred at the bottom. Scroll advances the cue. The picture takes the frame above that band on every width, including the phone, so a paragraph never covers the illustration and the illustration is not shrunk to fit one. On a phone the picture still holds while the beat's first line is read (`phoneMomentAt`), then plays above the same subtitle. (First tried: measuring the tallest beat and ending the picture above it. The reader rejected it: the graph lost too much to the text. Stacking the whole paragraph at the bottom did the same thing.)
 4. **Cross-fade text in turn, not together.** Two labels in the same place fade one out, then the other in. Otherwise the middle frame shows both.
 
+## Illustrated cast
+
+A case that should feel like a drawn street cannot get there by restyling one film's chart. The missing piece is a cast: one illustration instanced for every row, moved by scroll, with a plate that only states what the rows add up to. Code and the lab: `docs/ILLUSTRATED_CAST.md`, `/lab/cast`. The rate, cut-off, and grid films are not that cast.
+
 ## Next story rule
 
 Before adding a new visualId, ask: can an existing grammar object + stage config express the beat? Only register a new visual when the metaphor cannot share the spine/field. A new shot still gets its own decision spec; it inherits the craft rules above and does not inherit the landing’s metaphor.
