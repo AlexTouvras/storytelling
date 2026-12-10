@@ -10,7 +10,8 @@ The chart films draw marks. A case at the level of a public scrollytelling piece
 | `regroupPose` | Scroll (`0`–`1`) drives that drawing from a stable road lane into the column its field names. |
 | `shareOf` | A plate may only state a share the rows add up to. |
 | `DrawnCar` | One illustration. Paint is identity. `age` dulls and spots the body. `fuel` draws the exhaust or a rear mark (`car-parts.ts`). |
-| `CastStage` | Sticky stage. Instances the drawing once per row. |
+| `CastStage` | Sticky stage. Instances the drawing once per row. Optional `focus` holds the camera on one row, then pulls back. |
+| `cameraFrame` | Pure camera. Progress 0 centers that drawing. By `until`, the transform is identity. |
 
 The lab is `/lab/cast`. Thirty-six illustrative rows, not a city census. Petrol is 18/36 of that sample because that is how the table is written.
 

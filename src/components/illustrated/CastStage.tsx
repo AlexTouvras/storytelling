@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/lib/prefers-reduced-motion";
-import { clamp01, type CastMember, type Pose } from "@/lib/illustrated/cast";
+import { cameraFrame, clamp01, type CastMember, type Pose } from "@/lib/illustrated/cast";
 
 export type CastPlate = { value: string; unit: string };
 
@@ -14,6 +14,11 @@ type Props = {
   chapters: readonly { at: number; label: string }[];
   /** Pixel size of one drawing before `pose.scale`. */
   drawingWidth?: number;
+  /**
+   * Hold on one row, then pull back. `until` is the progress at which the
+   * stage is the whole street again.
+   */
+  focus?: { id: string; scale: number; until: number };
 };
 
 function useProgress(track: React.RefObject<HTMLDivElement | null>, reduced: boolean) {
@@ -50,11 +55,16 @@ function useProgress(track: React.RefObject<HTMLDivElement | null>, reduced: boo
  * Sticky stage for a cast. The drawings are the rows. Scroll only changes
  * the pose function's progress.
  */
-export function CastStage({ members, poseAt, draw, plate, chapters, drawingWidth = 52 }: Props) {
+export function CastStage({ members, poseAt, draw, plate, chapters, drawingWidth = 52, focus }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
   const progress = useProgress(trackRef, reduced);
   const shown = plate(members, progress);
+  const focusMember = focus ? members.find((member) => member.id === focus.id) : undefined;
+  const frame =
+    focus && focusMember
+      ? cameraFrame(progress, poseAt(focusMember, members, progress), focus.scale, focus.until)
+      : { scale: 1, x: 0, y: 0 };
 
   return (
     <div ref={trackRef} data-testid="cast-track" className={reduced ? "relative" : "relative h-[520vh]"}>
@@ -67,21 +77,51 @@ export function CastStage({ members, poseAt, draw, plate, chapters, drawingWidth
         }
         style={{ background: "#e4e1da" }}
       >
-        <svg className="absolute inset-0 h-full w-full" aria-hidden>
-          {Array.from({ length: 6 }, (_, lane) => (
-            <line
-              key={lane}
-              x1={`${((lane + 0.5) / 6) * 100}%`}
-              x2={`${((lane + 0.5) / 6) * 100}%`}
-              y1="0"
-              y2="100%"
-              stroke="#ffffff"
-              strokeWidth="3"
-              strokeDasharray="10 16"
-              opacity="0.9"
-            />
-          ))}
-        </svg>
+        <div
+          className="absolute inset-0"
+          data-testid="cast-camera"
+          style={{
+            transform: `translate(${frame.x * 100}%, ${frame.y * 100}%) scale(${frame.scale})`,
+            transformOrigin: "0 0",
+          }}
+        >
+          <svg className="absolute inset-0 h-full w-full" aria-hidden>
+            {Array.from({ length: 6 }, (_, lane) => (
+              <line
+                key={lane}
+                x1={`${((lane + 0.5) / 6) * 100}%`}
+                x2={`${((lane + 0.5) / 6) * 100}%`}
+                y1="0"
+                y2="100%"
+                stroke="#ffffff"
+                strokeWidth="3"
+                strokeDasharray="10 16"
+                opacity="0.9"
+              />
+            ))}
+          </svg>
+          <div className="absolute inset-0">
+            {members.map((member) => {
+              const pose = poseAt(member, members, progress);
+              return (
+                <div
+                  key={member.id}
+                  data-cast-id={member.id}
+                  className="absolute"
+                  style={{
+                    width: drawingWidth * pose.scale,
+                    left: `${pose.x * 100}%`,
+                    top: `${pose.y * 100}%`,
+                    transform: `translate(-50%, -50%) rotate(${pose.rotate}deg)`,
+                    opacity: pose.opacity,
+                  }}
+                >
+                  {draw(member)}
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-20 px-4 pt-4" aria-hidden>
           <div className="relative h-7">
@@ -100,28 +140,6 @@ export function CastStage({ members, poseAt, draw, plate, chapters, drawingWidth
               </span>
             ))}
           </div>
-        </div>
-
-        <div className="absolute inset-0">
-          {members.map((member) => {
-            const pose = poseAt(member, members, progress);
-            return (
-              <div
-                key={member.id}
-                data-cast-id={member.id}
-                className="absolute"
-                style={{
-                  width: drawingWidth * pose.scale,
-                  left: `${pose.x * 100}%`,
-                  top: `${pose.y * 100}%`,
-                  transform: `translate(-50%, -50%) rotate(${pose.rotate}deg)`,
-                  opacity: pose.opacity,
-                }}
-              >
-                {draw(member)}
-              </div>
-            );
-          })}
         </div>
 
         {shown ? (

@@ -2,6 +2,7 @@
 
 import { CastStage } from "@/components/illustrated/CastStage";
 import { DrawnCar } from "@/illustrations/cast/DrawnCar";
+import { carParts } from "@/illustrations/cast/car-parts";
 import { regroupPose, shareOf, type CastMember, type CastPlate } from "@/lib/illustrated/cast";
 
 const GROUPS = ["petrol", "diesel", "hybrid", "electric"] as const;
@@ -31,15 +32,24 @@ export function sampleFleet(): CastMember[] {
 
 const FLEET = sampleFleet();
 
+/** An old diesel, so the close view can show wear and soot at once. */
+const FOCUS_ID = "car-23";
+
 const CHAPTERS = [
-  { at: 0.08, label: "Road" },
-  { at: 0.4, label: "Count" },
-  { at: 0.78, label: "Fuel" },
+  { at: 0.08, label: "One" },
+  { at: 0.42, label: "Road" },
+  { at: 0.8, label: "Fuel" },
 ] as const;
 
+const MARK = { none: "petrol", soot: "diesel · soot on the rear", leaf: "hybrid · leaf on the rear", bolt: "electric · bolt, no exhaust" } as const;
+
 function plate(members: readonly CastMember[], progress: number): CastPlate | null {
-  if (progress < 0.16) return null;
-  if (progress < 0.42) return { value: String(members.length), unit: "cars in this sample" };
+  const focus = members.find((member) => member.id === FOCUS_ID);
+  if (progress < 0.32 && focus) {
+    const parts = carParts(focus.fields, focus.drawing);
+    return { value: `${focus.fields.age} years`, unit: MARK[parts.mark] };
+  }
+  if (progress < 0.55) return { value: String(members.length), unit: "cars in this sample" };
   const share = Math.round(shareOf(members, "fuel", "petrol") * 1000) / 10;
   return { value: `${share}%`, unit: "of the sample runs on petrol" };
 }
@@ -55,8 +65,9 @@ export function FleetCast() {
         members={FLEET}
         chapters={CHAPTERS}
         plate={plate}
+        focus={{ id: FOCUS_ID, scale: 4.2, until: 0.34 }}
         poseAt={(member, members, progress) =>
-          regroupPose(member, members, progress, { field: "fuel", groups: GROUPS })
+          regroupPose(member, members, progress, { field: "fuel", groups: GROUPS, from: 0.48, to: 0.78 })
         }
         draw={(member) => (
           <DrawnCar
@@ -74,9 +85,9 @@ export function FleetCast() {
         </h1>
         <div className="mt-6 space-y-4 text-lg leading-relaxed">
           <p>
-            Scroll drives them from the road into a lane for petrol, diesel, hybrid, or electric.
-            The plate reads that table: {FLEET.length} cars, then the petrol share. Nothing on the
-            stage is a count the rows do not add up to.
+            It opens on one car, close enough to read the wear and the fuel mark, then pulls
+            back to the road and sorts them into lanes. The plate reads that same table: the
+            focused car’s age, then {FLEET.length} cars, then the petrol share.
           </p>
           <p>
             Age and fuel are already on the car, before it changes lane. Twenty years dulls the
