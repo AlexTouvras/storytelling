@@ -21,7 +21,11 @@ export function sampleFleet(): CastMember[] {
   return fuels.map((fuel, index) => ({
     id: `car-${index}`,
     drawing: index % 5 === 0 ? "van" : "sedan",
-    fields: { fuel, paint: PAINT[index % PAINT.length] },
+    fields: {
+      fuel,
+      paint: PAINT[index % PAINT.length],
+      age: (index * 3) % 24,
+    },
   }));
 }
 
@@ -57,6 +61,8 @@ export function FleetCast() {
         draw={(member) => (
           <DrawnCar
             paint={String(member.fields.paint)}
+            fuel={String(member.fields.fuel)}
+            age={typeof member.fields.age === "number" ? member.fields.age : 0}
             variant={member.drawing === "van" ? "van" : "sedan"}
           />
         )}
@@ -73,9 +79,10 @@ export function FleetCast() {
             stage is a count the rows do not add up to.
           </p>
           <p>
-            This sample is illustrative. It is here so a story can be a cast of drawings bound to
-            rows, which is the piece the chart films do not have. A published city fleet would be
-            the same function on a larger table, with these drawings or better ones.
+            Age and fuel are already on the car, before it changes lane. Twenty years dulls the
+            paint and spots the body. Diesel carries soot, a hybrid a leaf, an electric car a bolt
+            and no exhaust. This sample is illustrative. A published fleet would be the same
+            function on a larger table.
           </p>
         </div>
       </section>
