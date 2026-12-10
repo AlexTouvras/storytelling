@@ -43,7 +43,7 @@ const POSES: Pose[] = [
     beat: 0,
     featuredShock: 0,
     bookShock: 0,
-    population: 1,
+    population: 0.62,
     sleeve: 0,
     line: 0,
     cut: 0,

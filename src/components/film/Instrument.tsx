@@ -136,9 +136,9 @@ export function Instrument({ base }: Props) {
           </p>
         </div>
         <div className="relative h-[min(62vh,560px)] overflow-hidden bg-[oklch(0.1_0.02_264)] ring-1 ring-white/10">
-          <LoanField model={model} frame={LIVE} mode="street" className="h-full w-full" />
-          <p className="pointer-events-none absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70">
-            Violet roofs past the curb are the watchlist
+          <LoanField model={model} frame={LIVE} className="h-full w-full" />
+          <p className="pointer-events-none absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
+            Violet in the thin zone is the watchlist
           </p>
         </div>
       </div>
