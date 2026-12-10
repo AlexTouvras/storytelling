@@ -1,0 +1,17 @@
+# Illustrated cast
+
+The chart films draw marks. A case at the level of a public scrollytelling piece draws **a picture for every row**, then moves those pictures.
+
+`src/lib/illustrated/cast.ts` is that binding.
+
+| Piece | Role |
+|-------|------|
+| `CastMember` | One row: an id, a drawing name, and fields. |
+| `regroupPose` | Scroll (`0`–`1`) drives that drawing from a stable road lane into the column its field names. |
+| `shareOf` | A plate may only state a share the rows add up to. |
+| `DrawnCar` | One illustration. Paint is the only field it reads. The cabin, glass and wheels stay the drawing. |
+| `CastStage` | Sticky stage. Instances the drawing once per row. |
+
+The lab is `/lab/cast`. Thirty-six illustrative rows, not a city census. Petrol is 18/36 of that sample because that is how the table is written.
+
+What this is not yet: a hand-drawn character system, a second published story, or a replacement for the rate, cut-off, or grid films. Those stay as they are. The next illustration is a better drawing registered the same way, not a new chart.

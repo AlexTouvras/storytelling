@@ -1,0 +1,84 @@
+"use client";
+
+import { CastStage } from "@/components/illustrated/CastStage";
+import { DrawnCar } from "@/illustrations/cast/DrawnCar";
+import { regroupPose, shareOf, type CastMember, type CastPlate } from "@/lib/illustrated/cast";
+
+const GROUPS = ["petrol", "diesel", "hybrid", "electric"] as const;
+const PAINT = ["#e24b4b", "#3b6fd8", "#f2c14e", "#6c4ad4", "#3aaa6a", "#ef8a3a", "#d45a9a", "#4aa8c4"];
+
+/**
+ * Illustrative sample, not a census. The counts are the table the picture
+ * reads. Thirty-six rows is small enough that each drawing stays a car.
+ */
+export function sampleFleet(): CastMember[] {
+  const fuels = [
+    ...Array<string>(18).fill("petrol"),
+    ...Array<string>(12).fill("diesel"),
+    ...Array<string>(5).fill("hybrid"),
+    "electric",
+  ];
+  return fuels.map((fuel, index) => ({
+    id: `car-${index}`,
+    drawing: index % 5 === 0 ? "van" : "sedan",
+    fields: { fuel, paint: PAINT[index % PAINT.length] },
+  }));
+}
+
+const FLEET = sampleFleet();
+
+const CHAPTERS = [
+  { at: 0.08, label: "Road" },
+  { at: 0.4, label: "Count" },
+  { at: 0.78, label: "Fuel" },
+] as const;
+
+function plate(members: readonly CastMember[], progress: number): CastPlate | null {
+  if (progress < 0.16) return null;
+  if (progress < 0.42) return { value: String(members.length), unit: "cars in this sample" };
+  const share = Math.round(shareOf(members, "fuel", "petrol") * 1000) / 10;
+  return { value: `${share}%`, unit: "of the sample runs on petrol" };
+}
+
+/**
+ * Engine proof: the same drawings start as traffic and become fuel lanes.
+ * The plate is a sentence about the table, not a number typed beside a chart.
+ */
+export function FleetCast() {
+  return (
+    <article className="bg-[#e4e1da] text-[#1c1a17]">
+      <CastStage
+        members={FLEET}
+        chapters={CHAPTERS}
+        plate={plate}
+        poseAt={(member, members, progress) =>
+          regroupPose(member, members, progress, { field: "fuel", groups: GROUPS })
+        }
+        draw={(member) => (
+          <DrawnCar
+            paint={String(member.fields.paint)}
+            variant={member.drawing === "van" ? "van" : "sedan"}
+          />
+        )}
+      />
+      <section className="mx-auto max-w-xl px-5 py-16">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#1c1a17]/60">What the picture is</p>
+        <h1 className="mt-3 font-display text-4xl font-semibold leading-[0.95] tracking-[-0.04em]">
+          Each car is one row.
+        </h1>
+        <div className="mt-6 space-y-4 text-lg leading-relaxed">
+          <p>
+            Scroll drives them from the road into a lane for petrol, diesel, hybrid, or electric.
+            The plate reads that table: {FLEET.length} cars, then the petrol share. Nothing on the
+            stage is a count the rows do not add up to.
+          </p>
+          <p>
+            This sample is illustrative. It is here so a story can be a cast of drawings bound to
+            rows, which is the piece the chart films do not have. A published city fleet would be
+            the same function on a larger table, with these drawings or better ones.
+          </p>
+        </div>
+      </section>
+    </article>
+  );
+}
