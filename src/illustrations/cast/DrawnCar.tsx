@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { carParts, type CarMark } from "@/illustrations/cast/car-parts";
+import { carParts } from "@/illustrations/cast/car-parts";
 
 type Props = {
   paint: string;
@@ -11,32 +11,24 @@ type Props = {
   variant?: "sedan" | "van";
 };
 
-function Mark({ kind }: { kind: CarMark }) {
+function Rear({ kind }: { kind: CarMark }) {
   if (kind === "soot") {
-    return (
-      <g>
-        <circle cx="40" cy="118" r="9" fill="#2c2824" />
-        <circle cx="52" cy="124" r="6" fill="#3d362f" />
-      </g>
-    );
+    return <path d="M18 108 H62 L66 132 H14 Z" fill="#1c1916" />;
   }
   if (kind === "leaf") {
     return (
-      <g transform="translate(48 108)">
-        <ellipse cx="8" cy="6" rx="9" ry="5" fill="#2f8a45" stroke="#1a1612" strokeWidth="1.2" transform="rotate(-28 8 6)" />
-        <path d="M4 10 C8 6, 10 4, 14 2" fill="none" stroke="#1a1612" strokeWidth="1.2" />
+      <g>
+        <path d="M22 48 H58 V78 H22 Z" fill="#2f8a45" />
+        <path d="M40 52 V74 M30 63 H50" stroke="#1a1612" strokeWidth="2" />
       </g>
     );
   }
   if (kind === "bolt") {
     return (
-      <path
-        d="M46 104 L38 118 H46 L42 132 L62 114 H52 Z"
-        fill="#f2c14e"
-        stroke="#1a1612"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
+      <g>
+        <path d="M18 96 H62 L66 136 H14 Z" fill="#f4f1ea" stroke="#1a1612" strokeWidth="2" />
+        <path d="M34 104 L28 120 H36 L32 134 L50 116 H40 Z" fill="#f2c14e" stroke="#1a1612" strokeWidth="1.8" strokeLinejoin="round" />
+      </g>
     );
   }
   return null;
@@ -44,7 +36,7 @@ function Mark({ kind }: { kind: CarMark }) {
 
 /**
  * One top-down car. Paint is who it is. Age dulls the body and spots it.
- * Fuel draws or withholds the exhaust and puts a mark on the rear.
+ * Fuel changes the silhouette: a black tail, a green roof, or a pale rear panel.
  */
 export function DrawnCar({ paint, age = 0, fuel = "petrol", variant = "sedan" }: Props) {
   const id = useId().replace(/:/g, "");
@@ -116,21 +108,9 @@ export function DrawnCar({ paint, age = 0, fuel = "petrol", variant = "sedan" }:
       <circle cx="66" cy="108" r="2" fill="#c8c2b8" />
       <rect x="28" y="30" width="8" height="5" rx="1.2" fill="#fff6d0" stroke="#1a1612" strokeWidth="1" />
       <rect x="44" y="30" width="8" height="5" rx="1.2" fill="#fff6d0" stroke="#1a1612" strokeWidth="1" />
-      {parts.exhaust ? (
-        <g>
-          <rect x="30" y="132" width="6" height="5" rx="1" fill="#3a342e" />
-          <rect x="44" y="132" width="6" height="5" rx="1" fill="#c4483c" />
-        </g>
-      ) : (
-        <rect x="32" y="132" width="16" height="4" rx="1" fill="#d8d2c8" stroke="#1a1612" strokeWidth="1" />
-      )}
-      <Mark kind={parts.mark} />
-      {parts.wear > 0.2 ? (
-        <ellipse cx="26" cy="78" rx={7 + parts.wear * 4} ry={4 + parts.wear * 2} fill="#8a5a32" opacity={0.25 + parts.wear * 0.45} />
-      ) : null}
-      {parts.wear > 0.55 ? (
-        <path d="M48 70 C52 78, 46 88, 54 96" fill="none" stroke="#5c4a3a" strokeWidth="1.6" strokeLinecap="round" opacity={parts.wear} />
-      ) : null}
+      <Rear kind={parts.mark} />
+      {parts.wear > 0.45 ? <path d="M22 46 H40 L34 72 H20 Z" fill="#8a5a32" opacity={0.55 + parts.wear * 0.4} /> : null}
+      {parts.exhaust ? <rect x="34" y="134" width="12" height="6" rx="1" fill="#3a342e" /> : null}
     </svg>
   );
 }
