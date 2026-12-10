@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cameraFrame, regroupPose, shareOf, type CastMember } from "@/lib/illustrated/cast";
+import { cameraFrame, columnCenter, percentOf, regroupPose, shareOf, type CastMember } from "@/lib/illustrated/cast";
 
 const GROUPS = ["petrol", "diesel", "hybrid", "electric"] as const;
 
@@ -60,5 +60,11 @@ describe("illustrated cast", () => {
   it("reads the plate from the table", () => {
     expect(shareOf(members, "fuel", "petrol")).toBeCloseTo(18 / 36, 5);
     expect(shareOf(members, "fuel", "electric")).toBeCloseTo(1 / 36, 5);
+    expect(percentOf(members, "fuel", "petrol")).toBe(50);
+    expect(percentOf(members, "fuel", "diesel")).toBe(33);
+    expect(percentOf(members, "fuel", "hybrid")).toBe(14);
+    expect(percentOf(members, "fuel", "electric")).toBe(3);
+    const petrol = regroupPose(members.find((member) => member.fields.fuel === "petrol")!, members, 1, layout);
+    expect(petrol.x).toBeCloseTo(columnCenter(0, GROUPS.length), 5);
   });
 });

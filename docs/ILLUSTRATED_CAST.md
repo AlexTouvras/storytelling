@@ -8,7 +8,8 @@ The chart films draw marks. A case at the level of a public scrollytelling piece
 |-------|------|
 | `CastMember` | One row: an id, a drawing name, and fields. |
 | `regroupPose` | Scroll (`0`–`1`) drives that drawing from a stable road lane into the column its field names. |
-| `shareOf` | A plate may only state a share the rows add up to. |
+| `shareOf` / `percentOf` | A plate or a lane label may only state a share the rows add up to. 18 of 36 is 50. |
+| `columnCenter` | Where a packed column sits. The cars and the lane label use the same center. |
 | `DrawnCar` | One illustration. Paint is identity. `age` dulls and spots the body. `fuel` draws the exhaust or a rear mark (`car-parts.ts`). |
 | `CastStage` | Sticky stage. Instances the drawing once per row. Optional `focus` holds the camera on one row, then pulls back. |
 | `cameraFrame` | Pure camera. Progress 0 centers that drawing. By `until`, the transform is identity. |

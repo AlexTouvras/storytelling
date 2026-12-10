@@ -66,6 +66,7 @@ export function FleetCast() {
         chapters={CHAPTERS}
         plate={plate}
         focus={{ id: FOCUS_ID, scale: 4.2, until: 0.34 }}
+        labels={{ from: 0.82, field: "fuel", groups: GROUPS }}
         poseAt={(member, members, progress) =>
           regroupPose(member, members, progress, { field: "fuel", groups: GROUPS, from: 0.48, to: 0.78 })
         }
@@ -87,7 +88,8 @@ export function FleetCast() {
           <p>
             It opens on one car, close enough to read the wear and the fuel mark, then pulls
             back to the road and sorts them into lanes. The plate reads that same table: the
-            focused car’s age, then {FLEET.length} cars, then the petrol share.
+            focused car’s age, then {FLEET.length} cars, then the petrol share. Once the
+            cars have parked, each lane is labeled with that same percent.
           </p>
           <p>
             Age and fuel are already on the car, before it changes lane. Twenty years dulls the

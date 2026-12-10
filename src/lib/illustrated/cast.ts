@@ -120,7 +120,7 @@ export function regroupPose(
 
   const roadX = (lane + 0.5) / roadLanes;
   const roadY = roadSlot ? 0.08 + ((roadSlot.index + 0.5) / Math.max(roadSlot.count, 1)) * 0.84 : 0.5;
-  const groupX = (groupIndex + 0.5) / Math.max(groupCount, 1);
+  const groupX = columnCenter(groupIndex, groupCount);
   const groupY = groupSlot ? 0.1 + ((groupSlot.index + 0.5) / Math.max(groupSlot.count, 1)) * 0.8 : 0.5;
 
   return {
@@ -136,6 +136,16 @@ export function shareOf(members: readonly CastMember[], field: string, value: st
   if (members.length === 0) return 0;
   const n = members.filter((member) => String(member.fields[field]) === value).length;
   return n / members.length;
+}
+
+/** Whole percent. 18 of 36 is 50. 5 of 36 is 14. The lane label and the plate share this. */
+export function percentOf(members: readonly CastMember[], field: string, value: string): number {
+  return Math.round(shareOf(members, field, value) * 100);
+}
+
+/** Horizontal center of a packed column. The pose and the lane label both use it. */
+export function columnCenter(index: number, count: number): number {
+  return (index + 0.5) / Math.max(count, 1);
 }
 
 export type CameraFrame = {
