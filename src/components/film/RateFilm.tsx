@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import type { FieldModel } from "@/lib/sim/book-field";
 import { usePrefersReducedMotion } from "@/lib/prefers-reduced-motion";
 import { frameAt, beatAt, RATE_BEAT_STARTS } from "@/components/film/frame";
 import { beatLocal, cueIndex, subtitleCues } from "@/components/film/subtitles";
 import { LoanField } from "@/components/film/LoanField";
-import { CashColumn, CashMeter } from "@/components/film/CashColumn";
 import { Instrument } from "@/components/film/Instrument";
 import { EvidenceBoard } from "@/components/film/EvidenceBoard";
 import { eur, lerp, pct } from "@/components/film/format";
@@ -15,6 +15,7 @@ import { rateCopyFor } from "@/components/film/rate-copy";
 import { ReaderShell } from "@/components/reader/ReaderShell";
 import { OrientationCard } from "@/components/reader/OrientationCard";
 import { MethodLink } from "@/components/reader/MethodLink";
+import { methodHref } from "@/lib/reader/kinds";
 import type { StoryReader } from "@/stories/schemas/manifest";
 
 type Props = {
@@ -22,6 +23,60 @@ type Props = {
   reader: StoryReader;
   model: FieldModel;
 };
+
+const CHAPTERS = [
+  { at: 8, label: "One" },
+  { at: 48, label: "Book" },
+  { at: 84, label: "Watch" },
+] as const;
+
+function ChapterRail({ progress }: { progress: number }) {
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-30 px-5 pt-4 md:px-8" aria-hidden>
+      <div className="relative h-8">
+        <div className="absolute inset-x-0 top-[11px] h-[3px] rounded-full bg-white/20" />
+        <div
+          className="absolute left-0 top-[11px] h-[3px] rounded-full bg-white"
+          style={{ width: `${progress * 100}%` }}
+        />
+        {CHAPTERS.map((stop) => (
+          <span
+            key={stop.label}
+            className="absolute top-0 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/75"
+            style={{ left: `${stop.at}%` }}
+          >
+            {stop.label}
+          </span>
+        ))}
+        <span
+          className="absolute top-[5px] -translate-x-1/2"
+          style={{ left: `${progress * 100}%` }}
+        >
+          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 drop-shadow" aria-hidden>
+            <path d="M1.4 6.4 8 1.4l6.6 5H12.8V14H9.1V9.1H6.9V14H3.2V6.4Z" fill="#f4efe6" />
+            <path d="M1.4 6.4 8 1.4l6.6 5H1.4Z" fill="#ba68ff" />
+          </svg>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function NumberPlate({ value, unit }: { value: string; unit: string }) {
+  return (
+    <div className="pointer-events-none absolute left-1/2 top-[4.25rem] z-30 w-[min(92vw,22rem)] -translate-x-1/2">
+      <div
+        data-testid="hero-figure"
+        className="border-2 border-black bg-white px-4 py-2 text-center text-black shadow-[4px_4px_0_#0c1016]"
+      >
+        <p className="font-display text-[clamp(1.7rem,4vw,2.5rem)] font-semibold leading-none tracking-[-0.04em]">
+          {value}
+        </p>
+        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-black/55">{unit}</p>
+      </div>
+    </div>
+  );
+}
 
 function clamp01(n: number) {
   if (n < 0) return 0;
@@ -68,12 +123,10 @@ export function RateFilm({ slug, reader, model }: Props) {
   const frame = frameAt(progress, model.featured, reduced);
   const beat = beatAt(progress);
   const featured = model.featured;
-  const payment = lerp(
-    featured.paymentBefore,
-    featured.paymentAfter,
-    frame.featuredShock,
-  );
-  const buffer = featured.incomeMonthly - featured.essentialsMonthly - payment;
+  const buffer =
+    featured.incomeMonthly -
+    featured.essentialsMonthly -
+    lerp(featured.paymentBefore, featured.paymentAfter, frame.featuredShock);
   const sleeve = model.summary.actionableSlice.floatingThinBalanceShare;
   const thinBefore = model.summary.before.thinBalanceShare;
   const thinAfter = model.summary.after.thinBalanceShare;
@@ -85,8 +138,6 @@ export function RateFilm({ slug, reader, model }: Props) {
   const figure = figureFor(beat, buffer, thinBefore, thinAfter, sleeve);
   const intro = clamp01(1 - progress / 0.09);
   const body = clamp01((progress - 0.1) / 0.045);
-  const showCash = frame.focusY > 0.62;
-
   useEffect(() => {
     const node = document.getElementById("film-status");
     if (!node) return;
@@ -106,41 +157,6 @@ export function RateFilm({ slug, reader, model }: Props) {
       </a>
       <p id="film-status" className="sr-only" aria-live="polite" />
 
-      <section
-        data-testid="film-prologue"
-        className="mx-auto max-w-3xl px-5 pb-8 pt-28 md:pt-36"
-      >
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-neon-cyan/80">
-          For someone watching a mortgage book
-        </p>
-        <h2 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
-          The policy rate is the number everyone quotes. It is not where you cut.
-        </h2>
-        <div className="mt-8 space-y-5 text-base leading-relaxed text-white/70 md:text-lg">
-          <p>
-            When rates rise, the commentary follows the print. A portfolio
-            manager still has to decide which balances to watch. The rate
-            reaches a household only if that loan’s coupon can reprice. The
-            monthly payment goes up. What is left after essentials and the
-            mortgage — the buffer — is the cash that can absorb the hit.
-          </p>
-          <p>
-            Fixed-rate borrowers do not feel this hike in their payment.
-            Floating-rate borrowers do. Two households with the same coupon
-            shock can end in different places, because one started with room
-            and the other did not.
-          </p>
-          <p>
-            The picture that follows is a modelled book of 2,000 mortgages,
-            built so the path can be replayed. It is a way to see where
-            pressure concentrates. It is not a forecast, not a census of the
-            euro area, and not credit advice. Euro-area figures come after the
-            model, as a check on whether the direction is real.
-          </p>
-        </div>
-        <OrientationCard slug={slug} orientation={reader.orientation} className="mt-12" />
-      </section>
-
       <div ref={trackRef} data-testid="rate-film" className="relative h-[1040vh]">
         <div
           data-testid="film-stage"
@@ -152,39 +168,60 @@ export function RateFilm({ slug, reader, model }: Props) {
             progressRef={progressRef}
             reducedRef={reducedRef}
             frameAtProgress={frameAt}
+            mode="street"
             className="absolute inset-0 h-full w-full"
           />
 
-          <div
-            className="pointer-events-none absolute inset-y-0 left-0 w-px bg-white/10"
-            aria-hidden
-          >
-            <div
-              className="w-px bg-neon-cyan"
-              style={{ height: `${progress * 100}%` }}
-            />
-          </div>
+          <ChapterRail progress={progress} />
 
           <div
-            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
+            className="pointer-events-none absolute inset-x-0 top-16 z-20 flex flex-col items-center px-6 text-center"
             style={{ opacity: intro }}
           >
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-neon-cyan/85">
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-white/80">
               {titleCard.kicker}
             </p>
             <h1
               data-testid="film-title"
-              className="mt-5 max-w-[12ch] font-display text-[clamp(3.1rem,8.4vw,7.4rem)] font-semibold leading-[0.9] tracking-[-0.045em] text-white"
+              className="mt-3 max-w-[12ch] font-display text-[clamp(2.8rem,7vw,6.2rem)] font-semibold leading-[0.9] tracking-[-0.045em] text-white"
             >
               {titleCard.title}
             </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-white/60 md:text-lg">
+            <p className="mt-4 hidden max-w-md text-base leading-relaxed text-white/75 md:block md:text-lg">
               {titleCard.paragraphs[0]}
             </p>
-            <div className="mt-12 h-14 w-px bg-gradient-to-b from-white/80 to-transparent" />
           </div>
 
+          {intro > 0.04 ? (
+            <section
+              data-testid="film-prologue"
+              className="absolute inset-x-0 bottom-4 z-20 mx-auto max-w-xl px-4"
+              style={{ opacity: intro }}
+            >
+              <div className="border-2 border-black bg-white px-4 py-3 text-black shadow-[4px_4px_0_#0c1016]">
+                <p className="text-sm leading-relaxed md:text-base">
+                  The buffer is what is left after essentials and the mortgage. This street is a
+                  modelled book of 2,000 loans — where pressure concentrates, not a forecast and
+                  not credit advice.
+                </p>
+              </div>
+              <OrientationCard
+                slug={slug}
+                orientation={reader.orientation}
+                compact
+                className="mt-3 hidden md:block"
+              />
+              <Link
+                href={methodHref(slug)}
+                className="focus-ring mt-3 inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-white md:hidden"
+              >
+                How this was made
+              </Link>
+            </section>
+          ) : null}
+
           <div style={{ opacity: body }}>
+            {body > 0.04 ? <NumberPlate value={figure.value} unit={figure.unit} /> : null}
             <FilmSubtitleBar
               kicker={copy.kicker}
               title={copy.title}
@@ -193,57 +230,32 @@ export function RateFilm({ slug, reader, model }: Props) {
               beat={beat}
               slug={slug}
               kind={copy.kind}
-              figure={figure.value}
-              figureNote={figure.unit}
               extra={
-                <>
-                  {showCash ? (
-                    <CashMeter
-                      className="mx-auto mt-3 max-w-sm md:hidden"
-                      income={featured.incomeMonthly}
-                      essentials={featured.essentialsMonthly}
-                      payment={payment}
-                    />
-                  ) : null}
-                  {frame.cut > 0.04 ? (
-                    <div className="mx-auto mt-3 w-full max-w-sm" style={{ opacity: frame.cut }} data-testid="cut-bar">
-                      <div className="flex h-2 overflow-hidden">
-                        <div className="h-full bg-white/25" style={{ width: pct(rest) }} />
-                        <div className="h-full bg-neon-violet" style={{ width: pct(sleeve) }} />
-                      </div>
-                      <div className="mt-1 flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
-                        <span>Outside {pct(rest)}</span>
-                        <span className="text-neon-violet">Watch {pct(sleeve)}</span>
-                      </div>
+                frame.cut > 0.04 ? (
+                  <div className="mx-auto mt-3 w-full max-w-sm" style={{ opacity: frame.cut }} data-testid="cut-bar">
+                    <div className="flex h-2 overflow-hidden">
+                      <div className="h-full bg-white/25" style={{ width: pct(rest) }} />
+                      <div className="h-full bg-neon-violet" style={{ width: pct(sleeve) }} />
                     </div>
-                  ) : null}
-                </>
+                    <div className="mt-1 flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
+                      <span>Outside {pct(rest)}</span>
+                      <span className="text-neon-violet">Watch {pct(sleeve)}</span>
+                    </div>
+                  </div>
+                ) : null
               }
             />
           </div>
 
-          {showCash ? (
-            <div
-              className="pointer-events-none absolute right-8 top-1/2 hidden -translate-y-1/2 md:block"
-              style={{ opacity: clamp01((frame.focusY - 0.62) / 0.25) }}
-            >
-              <CashColumn
-                income={featured.incomeMonthly}
-                essentials={featured.essentialsMonthly}
-                payment={payment}
-              />
-            </div>
-          ) : null}
-
           {beat >= 3 ? (
             <p
-              className="pointer-events-none absolute right-5 top-24 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-white/35 md:block"
+              className="pointer-events-none absolute right-5 top-16 z-20 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 md:block"
               style={{ opacity: body * (1 - frame.cut) }}
             >
-              <span className="mr-3 inline-block h-1.5 w-1.5 rounded-full bg-neon-cyan" />
-              Fixed
-              <span className="ml-4 mr-3 inline-block h-1.5 w-1.5 rounded-full bg-neon-violet" />
-              Floating
+              <span className="mr-2 inline-block h-2 w-3 bg-neon-cyan" />
+              Fixed roof
+              <span className="ml-4 mr-2 inline-block h-2 w-3 bg-neon-violet" />
+              Floating roof
             </p>
           ) : null}
         </div>
