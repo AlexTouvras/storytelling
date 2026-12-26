@@ -164,6 +164,7 @@
 - [x] **The row changes the drawing** — age dulls and spots the car; fuel sets the exhaust and a rear mark. Paint stays the identity. Same lab, same binding (2026-12-10)
 - [x] **Hold on one car, then pull back** — the fuel mark was too small in the full street. The camera centers car-23 until the stage is the road again, and only then do the cars sort (2026-12-10)
 - [x] **The parked cars are the chart** — each fuel lane is labeled with the percent of the table, at the same center the cars use (2026-12-10)
+- [x] **Fuel changes the silhouette** — black tail, green roof, or pale rear panel, large enough to read in the street. Age past half worn adds a rust panel on the nose (2026-12-10)
 - [x] Confirm on the live Orbit page that `/stories` no longer links the delay film — cancelled with the story. The route is deleted; Orbit's next sync drops it
 - [x] **Human review: the Act V rendering correction.** Cancelled. The story was scrapped 2026-09-30
 - [x] Frame-cost budget for the craft layer, desktop + phone — **declined 2026-09-26 as "accepted unprofiled", then overtaken the same day**, because the third film could not ship without it. Measured in `e2e/frame-cost.spec.ts`. Unthrottled both films hold 60 Hz; at 4× CPU throttle the craft layer costs one frame interval (cut-off 60→30 Hz, rate 30→20 Hz). The added arithmetic is only ~0.4 ms/frame; the rest is that a held frame is now genuinely new and must be composited.

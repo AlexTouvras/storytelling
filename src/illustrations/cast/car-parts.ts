@@ -12,6 +12,9 @@ export type CarFuel = (typeof CAR_FUELS)[number];
 
 export type CarMark = "none" | "soot" | "leaf" | "bolt";
 
+/** The large shape fuel paints on the car, readable without a close-up. */
+export type CarRear = "plain" | "soot-cap" | "leaf-roof" | "bolt-panel";
+
 export type CarParts = {
   paint: string;
   /** The paint after age has dulled it. This is what the body is filled with. */
@@ -22,6 +25,7 @@ export type CarParts = {
   wear: number;
   exhaust: boolean;
   mark: CarMark;
+  rear: CarRear;
 };
 
 const WEAR_YEARS = 20;
@@ -55,6 +59,8 @@ export function carParts(fields: Record<string, string | number>, drawing = "sed
   const paint = typeof fields.paint === "string" ? fields.paint : "#c4554a";
   const mark: CarMark =
     fuel === "diesel" ? "soot" : fuel === "hybrid" ? "leaf" : fuel === "electric" ? "bolt" : "none";
+  const rear: CarRear =
+    fuel === "diesel" ? "soot-cap" : fuel === "hybrid" ? "leaf-roof" : fuel === "electric" ? "bolt-panel" : "plain";
   return {
     paint,
     body: dullPaint(paint, wear),
@@ -63,5 +69,6 @@ export function carParts(fields: Record<string, string | number>, drawing = "sed
     wear,
     exhaust: fuel !== "electric",
     mark,
+    rear,
   };
 }
