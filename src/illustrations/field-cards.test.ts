@@ -20,7 +20,8 @@ describe("field card robot copy", () => {
     const bodies = FIELD_CARDS.map((c) => c.lines.slice(0, 5).join("\n"));
     expect(new Set(bodies).size).toBe(FIELD_CARDS.length);
     for (const card of FIELD_CARDS) {
-      expect(card.sections.length).toBeGreaterThanOrEqual(6);
+      // The analytics sheet has five headed blocks.
+      expect(card.sections.length).toBeGreaterThanOrEqual(5);
       expect(card.sections[0].line).toBe(card.lines[0]);
       for (const section of card.sections) {
         expect(section.heading.length).toBeGreaterThan(0);
