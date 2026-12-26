@@ -52,13 +52,13 @@ export const FIELD_CARDS = [
       TUCK_LINE,
     ],
     sections: [
-      { heading: "Agentic AI is a loop, not a menu", line: "This card is which layer to use, and which to leave out." },
-      { heading: "Problem → use → example", line: "Match the real problem to the thinnest layer that solves it." },
-      { heading: "Framework picker", line: "A framework is how you build the layer you already chose." },
-      { heading: "Rules vs skills", line: "Rules stay on. A skill loads when the task matches." },
-      { heading: "Ladder + gates", line: "Climb one rung at a time. Earn A2A, do not start there." },
-      { heading: "Anti-patterns", line: "An agent for plain questions is the usual overbuild." },
-      { heading: "Always on", line: "If you cannot stop it, you do not ship it." },
+      // The h1 breaks with <br> and no space, so its text reads "startwith".
+      { heading: "Don't startwith an agent.", line: "This card is which layer to use, and which to leave out." },
+      { heading: "1. Choose the right pattern", line: "Name the job first. Most jobs stop before an agent." },
+      { heading: "2. Watch the system work", line: "Observe, decide, act, verify. The loop must be able to stop." },
+      { heading: "3. Choose the architecture", line: "These do different jobs. Pick by the job, not the vendor." },
+      { heading: "4. Build safely", line: "If you cannot stop it, you do not ship it." },
+      { heading: "5. Prove it works", line: "Set the bar for accuracy and cost before you claim a win." },
     ],
   },
   {
