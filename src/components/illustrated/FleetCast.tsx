@@ -1,9 +1,9 @@
 "use client";
 
-import { CastStage } from "@/components/illustrated/CastStage";
+import { CastStage, type CastPlate } from "@/components/illustrated/CastStage";
 import { DrawnCar } from "@/illustrations/cast/DrawnCar";
 import { carParts } from "@/illustrations/cast/car-parts";
-import { regroupPose, shareOf, type CastMember, type CastPlate } from "@/lib/illustrated/cast";
+import { regroupPose, shareOf, type CastMember } from "@/lib/illustrated/cast";
 
 const GROUPS = ["petrol", "diesel", "hybrid", "electric"] as const;
 const PAINT = ["#e24b4b", "#3b6fd8", "#f2c14e", "#6c4ad4", "#3aaa6a", "#ef8a3a", "#d45a9a", "#4aa8c4"];

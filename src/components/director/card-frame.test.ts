@@ -16,19 +16,17 @@ import {
 describe("field card section lines", () => {
   it("maps a reported heading to that block's line", () => {
     const card = FIELD_CARDS[0];
-    expect(sectionLine(card, "Anti-patterns")).toBe("An agent for plain questions is the usual overbuild.");
-    expect(sectionLine(card, "  anti-patterns ")).toBe("An agent for plain questions is the usual overbuild.");
-    expect(sectionLine(card, "Problem → use → example")).toBe(
-      "Match the real problem to the thinnest layer that solves it.",
-    );
+    const line = "Set the bar for accuracy and cost before you claim a win.";
+    expect(sectionLine(card, "5. Prove it works")).toBe(line);
+    expect(sectionLine(card, "  5. PROVE it works ")).toBe(line);
     expect(sectionLine(card, "No such block")).toBeNull();
   });
 
   it("keeps each card's blocks distinct, including headings the sheets share", () => {
     const shared = "Problem → use → example";
-    const lines = FIELD_CARDS.map((card) => sectionLine(card, shared));
-    expect(lines.every(Boolean)).toBe(true);
-    expect(new Set(lines).size).toBe(FIELD_CARDS.length);
+    const lines = FIELD_CARDS.map((card) => sectionLine(card, shared)).filter(Boolean);
+    expect(lines.length).toBeGreaterThan(1);
+    expect(new Set(lines).size).toBe(lines.length);
     for (const card of FIELD_CARDS) {
       expect(card.sections[0].line).toBe(card.lines[0]);
       expect(new Set(card.sections.map((section) => section.heading)).size).toBe(card.sections.length);
@@ -50,10 +48,9 @@ describe("field card section lines", () => {
 
   it("keeps the section line while the reader moves through rows inside it", () => {
     const card = FIELD_CARDS[0];
-    const heading = "Problem → use → example";
-    expect(speechLine(card, { heading })).toBe("Match the real problem to the thinnest layer that solves it.");
-    expect(speechLine(card, { heading })).not.toMatch(/RAG|MCP/);
-    expect(speechLine(card, { heading: "Always on" })).toBe("If you cannot stop it, you do not ship it.");
+    const heading = "1. Choose the right pattern";
+    expect(speechLine(card, { heading })).toBe("Name the job first. Most jobs stop before an agent.");
+    expect(speechLine(card, { heading: "4. Build safely" })).toBe("If you cannot stop it, you do not ship it.");
   });
 });
 

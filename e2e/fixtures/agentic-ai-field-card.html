@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agentic AI Field Card — Don't start with an agent · Alex Touvras</title>
+  <meta name="description" content="Start with the job. A workflow, retrieval, or an agent — add autonomy only when the problem demands it. The loop can retry, and a person still approves." />
+  <meta name="author" content="Alex Touvras" />
+  <link rel="canonical" href="https://alextouvras.com/field-card/" />
+  <meta property="og:title" content="Agentic AI Field Card — Don't start with an agent" />
+  <meta property="og:description" content="Start with the job. Add autonomy only when the problem demands it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alextouvras.com/field-card/" />
+  <meta property="og:image" content="https://alextouvras.com/opengraph-image" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://alextouvras.com/opengraph-image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #f3f7ff;
+      --ink-soft: #9eb0c8;
+      --muted: #7e91aa;
+      --line: rgba(92, 168, 255, 0.22);
+      --paper: #04070e;
+      --card: #07101c;
+      --panel: rgba(8, 18, 34, 0.72);
+      --cyan: #5cefff;
+      --cyan-deep: #1aa8ff;
+      --blue: #3d7dff;
+      --stage-ink: #d7e6f8;
+      --font-display: "Outfit", system-ui, sans-serif;
+      --font-body: "Outfit", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --loop: 16s;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 480px at 70% -10%, rgba(40, 140, 255, 0.22), transparent 60%),
+        radial-gradient(700px 420px at 10% 0%, rgba(0, 220, 255, 0.08), transparent 55%),
+        var(--paper);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,0.55), transparent 60%),
+        radial-gradient(1px 1px at 28% 68%, rgba(180,220,255,0.45), transparent 60%),
+        radial-gradient(1.5px 1.5px at 72% 18%, rgba(255,255,255,0.4), transparent 60%),
+        radial-gradient(1px 1px at 84% 46%, rgba(120,200,255,0.45), transparent 60%),
+        radial-gradient(1px 1px at 48% 80%, rgba(255,255,255,0.3), transparent 60%),
+        radial-gradient(1px 1px at 60% 36%, rgba(255,255,255,0.35), transparent 60%);
+      opacity: 0.7;
+    }
+
+    .sheet {
+      position: relative;
+      width: min(1120px, calc(100% - 2rem));
+      margin: 1.25rem auto 2.5rem;
+      padding: 1.15rem 1.25rem 1.1rem;
+      background:
+        radial-gradient(640px 280px at 78% 0%, rgba(30, 120, 255, 0.16), transparent 70%),
+        linear-gradient(180deg, rgba(10, 18, 32, 0.96), rgba(6, 12, 22, 0.96));
+      border: 1px solid rgba(90, 160, 255, 0.22);
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #b7c6da;
+      font-weight: 500;
+    }
+
+    .eyebrow span { color: var(--cyan); margin: 0 0.35rem; }
+
+    .channels { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d7fff8;
+      border: 1px solid rgba(80, 230, 210, 0.45);
+      background: rgba(12, 40, 48, 0.55);
+      border-radius: 999px;
+      padding: 0.38rem 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .pill i {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: #3dffc8;
+      box-shadow: 0 0 8px #3dffc8;
+    }
+
+    .channels button,
+    .channels a.btn {
+      appearance: none;
+      border: 1px solid rgba(120, 160, 210, 0.28);
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      padding: 0.38rem 0.6rem;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .channels button:hover,
+    .channels a.btn:hover { border-color: var(--cyan); color: var(--ink); }
+
+    header.hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+      gap: 1.25rem 1.5rem;
+      align-items: center;
+      margin-bottom: 1.35rem;
+    }
+
+    h1 {
+      margin: 0.35rem 0 0.7rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.5rem, 5vw, 3.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      max-width: 12ch;
+    }
+
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(100deg, #b8fbff 0%, #4fd4ff 45%, #6aa6ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hook {
+      margin: 0;
+      max-width: 34ch;
+      color: #d5e2f2;
+      font-size: 1.12rem;
+      font-weight: 500;
+    }
+
+    .floor-line {
+      margin: 0.75rem 0 0;
+      max-width: 42ch;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .branch {
+      display: grid;
+      grid-template-columns: 8.2rem 5.5rem minmax(0, 1fr);
+      gap: 0.35rem;
+      align-items: center;
+      min-height: 15.5rem;
+    }
+
+    .problem-box {
+      height: 7.2rem;
+      border-radius: 12px;
+      border: 1.5px solid rgba(90, 220, 255, 0.85);
+      background: radial-gradient(120px 80px at 50% 40%, rgba(40, 160, 255, 0.28), rgba(6, 16, 32, 0.2));
+      box-shadow: 0 0 24px rgba(40, 170, 255, 0.28), inset 0 0 18px rgba(40, 160, 255, 0.12);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 0.6rem;
+      gap: 0.35rem;
+    }
+
+    .problem-box svg { width: 1.35rem; height: 1.35rem; stroke: var(--cyan); fill: none; stroke-width: 1.6; }
+    .problem-box b {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .wires { width: 100%; height: 15rem; overflow: visible; }
+    .wires path {
+      fill: none;
+      stroke: rgba(110, 200, 255, 0.55);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+    .wires path.is-on {
+      stroke: url(#wireGlow);
+      stroke-width: 2.6;
+      filter: drop-shadow(0 0 4px rgba(80, 220, 255, 0.85));
+      stroke-dasharray: 8 10;
+      animation: dash 2.8s linear infinite;
+    }
+    @keyframes dash { to { stroke-dashoffset: -180; } }
+
+    .branch-picks { display: grid; gap: 0.55rem; }
+    .branch-picks button,
+    .pattern {
+      appearance: none;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      border: 1px solid rgba(90, 170, 230, 0.28);
+      background: rgba(8, 20, 38, 0.72);
+      border-radius: 12px;
+      font-family: inherit;
+    }
+    .branch-picks button {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.55rem;
+      align-items: center;
+      padding: 0.55rem 0.7rem;
+    }
+    .branch-picks button.is-on,
+    .pattern.is-on {
+      border-color: rgba(90, 230, 255, 0.85);
+      box-shadow: 0 0 0 1px rgba(80, 220, 255, 0.25), 0 0 22px rgba(40, 160, 255, 0.22);
+      background: linear-gradient(180deg, rgba(16, 40, 68, 0.9), rgba(8, 20, 40, 0.9));
+    }
+    .branch-picks strong { display: block; font-size: 0.92rem; font-weight: 600; }
+    .branch-picks span { display: block; color: var(--ink-soft); font-size: 0.75rem; margin-top: 0.1rem; }
+    .chev { color: var(--muted); font-size: 1rem; }
+
+    .ico {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: rgba(40, 120, 200, 0.18);
+      color: var(--cyan);
+      flex: none;
+    }
+    .ico svg, .mark svg, .node svg {
+      width: 1rem;
+      height: 1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    section.block {
+      margin-top: 0.85rem;
+      padding: 0.95rem 0.95rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(5, 12, 24, 0.45);
+    }
+
+    .block-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      align-items: baseline;
+      margin-bottom: 0.85rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .block-note { margin: 0; color: var(--muted); font-size: 0.82rem; }
+
+    .choose-grid {
+      display: grid;
+      grid-template-columns: minmax(9rem, 0.7fr) repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .choose-prompt h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .choose-prompt p { margin: 0; color: var(--ink-soft); font-size: 0.88rem; }
+
+    .pattern {
+      padding: 0.75rem 0.75rem 0.7rem;
+      min-height: 9.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .pattern .ico { margin-bottom: 0.25rem; }
+    .pattern strong { font-size: 0.98rem; letter-spacing: -0.02em; line-height: 1.25; }
+    .pattern em {
+      font-style: normal;
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      flex: 1;
+    }
+    .pattern small {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .rec {
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid rgba(90, 200, 255, 0.2);
+      background: rgba(10, 24, 42, 0.65);
+    }
+    .rec p { margin: 0; }
+    .rec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.25rem;
+    }
+    #rec-title { font-weight: 600; font-size: 1.02rem; }
+    #rec-why, #rec-next { color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.2rem; }
+
+    .loop-kicker {
+      margin: -0.35rem 0 0.8rem;
+      color: var(--stage-ink);
+      font-size: 0.95rem;
+    }
+
+    .loop-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.25rem;
+      align-items: start;
+      position: relative;
+    }
+
+    .step {
+      position: relative;
+      text-align: center;
+      padding: 0 0.15rem 0.2rem;
+      min-width: 0;
+    }
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 1.15rem;
+      right: -0.42rem;
+      width: 0.38rem;
+      height: 0.38rem;
+      border-right: 1.5px solid rgba(120, 220, 255, 0.85);
+      border-bottom: 1.5px solid rgba(120, 220, 255, 0.85);
+      transform: rotate(-45deg);
+      background: none;
+    }
+    .node {
+      width: 2.7rem;
+      height: 2.7rem;
+      margin: 0 auto 0.4rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      border: 1.5px solid rgba(90, 210, 255, 0.55);
+      background: rgba(8, 22, 40, 0.9);
+      box-shadow: 0 0 16px rgba(40, 160, 255, 0.18);
+    }
+    .step b { display: block; font-size: 0.78rem; font-weight: 600; }
+    .step span { display: block; margin-top: 0.2rem; color: var(--ink-soft); font-size: 0.7rem; line-height: 1.3; }
+    .step:nth-child(1) { animation: glow  var(--loop) infinite; }
+    .step:nth-child(2) { animation: glow2 var(--loop) infinite; }
+    .step:nth-child(3) { animation: glow3 var(--loop) infinite; }
+    .step:nth-child(4) { animation: glow4 var(--loop) infinite; }
+    .step:nth-child(5) { animation: glow5 var(--loop) infinite; }
+    .step:nth-child(6) { animation: glow6 var(--loop) infinite; }
+    .step:nth-child(7) { animation: glow7 var(--loop) infinite; }
+    @keyframes glow  { 0%, 12% { filter: drop-shadow(0 0 6px rgba(80,220,255,.7)); } 16%, 100% { filter: none; } }
+    @keyframes glow2 { 0%, 12% { filter: none; } 16%, 28% { filter: drop-shadow(0 0 6px rgba(80,220,255,.7)); } 32%, 100% { filter: none; } }
+    @keyframes glow3 { 0%, 28% { filter: none; } 32%, 44% { filter: drop-shadow(0 0 6px rgba(80,220,255,.7)); } 48%, 100% { filter: none; } }
+    @keyframes glow4 { 0%, 44% { filter: none; } 48%, 58% { filter: drop-shadow(0 0 6px rgba(80,220,255,.7)); } 62%, 100% { filter: none; } }
+    @keyframes glow5 { 0%, 58% { filter: none; } 62%, 72% { filter: drop-shadow(0 0 6px rgba(80,220,255,.7)); } 76%, 100% { filter: none; } }
+    @keyframes glow6 { 0%, 72% { filter: none; } 76%, 86% { filter: drop-shadow(0 0 6px rgba(80,220,255,.7)); } 90%, 100% { filter: none; } }
+    @keyframes glow7 { 0%, 86% { filter: none; } 90%, 100% { filter: drop-shadow(0 0 6px rgba(80,220,255,.7)); } }
+
+    .diamond {
+      width: 2.7rem;
+      height: 2.7rem;
+      margin: 0 auto 0.4rem;
+      display: grid;
+      place-items: center;
+    }
+    .diamond i {
+      width: 2.05rem;
+      height: 2.05rem;
+      transform: rotate(45deg);
+      border: 1.5px solid var(--cyan);
+      border-radius: 4px;
+      box-shadow: 0 0 16px rgba(40, 200, 255, 0.35);
+      background: rgba(8, 28, 48, 0.9);
+    }
+
+    .retry {
+      margin: 0.85rem 0 0;
+      text-align: center;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+    }
+    .retry span { display: block; color: var(--muted); letter-spacing: 0; font-family: var(--font-body); font-size: 0.78rem; margin-top: 0.15rem; }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .arch {
+      display: block;
+      min-height: 11.5rem;
+      padding: 0.75rem 0.65rem 0.65rem;
+      border-radius: 12px;
+      border: 1px solid rgba(90, 160, 220, 0.25);
+      background: rgba(7, 16, 30, 0.75);
+      color: inherit;
+      text-decoration: none;
+    }
+    .arch:hover, .arch:focus-visible { border-color: var(--cyan); outline: none; }
+    .arch.is-hot {
+      border-color: rgba(90, 230, 255, 0.9);
+      box-shadow: 0 0 22px rgba(40, 160, 255, 0.25);
+    }
+    .arch .ico { margin-bottom: 0.65rem; }
+    .arch b { display: block; font-size: 0.82rem; letter-spacing: 0.04em; }
+    .arch p { margin: 0.4rem 0 0.7rem; color: var(--ink-soft); font-size: 0.78rem; line-height: 1.35; }
+    .arch small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .boundary {
+      margin: 0.75rem 0 0;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+    }
+    .boundary a { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(92, 239, 255, 0.35); }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 0.85rem;
+    }
+    .safe-grid, .prove-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .safe, .prove li {
+      border: 1px solid rgba(90, 160, 220, 0.22);
+      border-radius: 12px;
+      background: rgba(7, 16, 30, 0.65);
+      padding: 0.7rem 0.65rem;
+    }
+    .safe .ico, .prove .ico { margin-bottom: 0.4rem; }
+    .safe b, .prove b { display: block; font-size: 0.86rem; }
+    .safe span, .prove span { display: block; margin-top: 0.2rem; color: var(--ink-soft); font-size: 0.75rem; line-height: 1.3; }
+    .prove { list-style: none; margin: 0; padding: 0; }
+    .prove-grid { grid-template-columns: 1fr 1fr; }
+    .outcome {
+      margin: 0.65rem 0 0;
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+    }
+
+    .big {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      margin-top: 0.95rem;
+      padding-top: 0.8rem;
+    }
+    .big b {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c5d4e6;
+    }
+    .path {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.45rem;
+      align-items: center;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+    }
+    .path i {
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--cyan);
+      border: 1px solid rgba(90, 200, 255, 0.35);
+      border-radius: 999px;
+      padding: 0.15rem 0.45rem;
+    }
+
+    footer.meta {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(90, 160, 220, 0.18);
+      display: grid;
+      gap: 0.4rem;
+    }
+    .version-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      align-items: baseline;
+    }
+    .version { font-family: var(--font-mono); font-size: 0.75rem; color: #c5d7ea; }
+    .credit { display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; color: var(--muted); font-size: 0.8rem; }
+    .credit a { color: var(--cyan); text-decoration: none; }
+    .changed { margin: 0; color: var(--ink-soft); font-size: 0.8rem; }
+    .changed b {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 0.35rem;
+    }
+
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    @media (max-width: 980px) {
+      header.hero, .choose-grid, .split, .arch-grid { grid-template-columns: 1fr 1fr; }
+      .choose-prompt { grid-column: 1 / -1; }
+      .arch-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .loop-row { grid-template-columns: 1fr; gap: 0.65rem; }
+      .step {
+        display: grid;
+        grid-template-columns: 2.7rem minmax(0, 1fr);
+        column-gap: 0.75rem;
+        row-gap: 0.12rem;
+        text-align: left;
+        align-items: center;
+        padding: 0.05rem 0;
+      }
+      .step:not(:last-child)::after { display: none; }
+      .node, .diamond {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        margin: 0;
+        align-self: center;
+      }
+      .step b, .step span { display: block; }
+      .step b {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: end;
+        font-size: 0.95rem;
+        line-height: 1.25;
+      }
+      .step span {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: start;
+        margin-top: 0;
+        font-size: 0.84rem;
+        line-height: 1.35;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .sheet { width: min(1120px, calc(100% - 0.75rem)); padding: 0.9rem 0.75rem 0.9rem; }
+      header.hero, .branch, .choose-grid, .arch-grid, .split, .safe-grid { grid-template-columns: 1fr; }
+      .wires { display: none; }
+      h1 { max-width: none; font-size: 2.4rem; }
+      .arch { min-height: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wires path.is-on { animation: none; stroke-dasharray: none; }
+      .step { animation: none !important; filter: none !important; }
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      body { background: #fff; }
+      body::before { display: none; }
+      .channels button, .channels a.btn { display: none; }
+      .sheet, .block, .pattern, .arch, .safe, .prove li, .rec, .problem-box, .node {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .step { animation: none !important; }
+      .wires path.is-on { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet" id="field-card">
+    <div class="topbar">
+      <div class="eyebrow">Field card <span>/</span> 01</div>
+      <div class="channels">
+        <span class="pill"><i></i> Decision guide</span>
+        <button type="button" class="no-print" onclick="window.print()">Print / PDF</button>
+        <button type="button" class="no-print" id="copy-link">Copy link</button>
+        <a class="btn no-print" href="https://alextouvras.com" rel="noopener">alextouvras.com</a>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div>
+        <h1>Don't start<br><em>with an agent.</em></h1>
+        <p class="hook">Start with the job. Add autonomy only when the problem demands it.</p>
+        <p class="floor-line">Prompted chat is the floor under every choice. It is not the job, and it is not a rung you climb.</p>
+      </div>
+      <div class="branch">
+        <div class="problem-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="1.5"/><path d="M8 7V5h8v2"/></svg>
+          <b>Business<br>problem</b>
+        </div>
+        <svg class="wires" viewBox="0 0 120 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="wireGlow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2f6bff"/>
+              <stop offset="1" stop-color="#5cefff"/>
+            </linearGradient>
+          </defs>
+          <path data-wire="workflow" d="M4 120 C 62 120, 62 36, 116 36"/>
+          <path data-wire="rag" class="is-on" d="M4 120 C 48 120, 72 120, 116 120"/>
+          <path data-wire="agent" d="M4 120 C 62 120, 62 204, 116 204"/>
+        </svg>
+        <div class="branch-picks" role="group" aria-label="Where the job can go">
+          <button type="button" data-pick="workflow" aria-pressed="false">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12M6 12h8M6 16h5"/></svg></span>
+            <span><strong>Simple workflow</strong><span>Automate a known sequence of steps.</span></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" data-pick="rag" class="is-on" aria-pressed="true">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5h8l4 4v10H7z"/><path d="M15 5v4h4"/></svg></span>
+            <span><strong>RAG assistant</strong><span>Answer from trusted knowledge.</span></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" data-pick="agent" aria-pressed="false">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="2"/><circle cx="16" cy="9" r="2"/><path d="M5 18c.6-2.4 2.4-3.5 7-3.5s6.4 1.1 7 3.5"/></svg></span>
+            <span><strong>Agent</strong><span>Adapt, plan, and take actions with tools.</span></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="block" id="choose">
+      <div class="block-head">
+        <h2>1. Choose the right pattern</h2>
+        <p class="block-note">Select the problem. The recommendation says why, and when to move up.</p>
+      </div>
+      <div class="choose-grid">
+        <div class="choose-prompt">
+          <h3>What does the system need to do?</h3>
+          <p>Select the problem that best matches the job. Most jobs stop before an agent.</p>
+        </div>
+        <button type="button" class="pattern is-on" data-pick="rag" aria-pressed="true">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 5h9l4 4v10H6z"/><path d="M15 5v4h4"/><path d="M9 13h6M9 16h4"/></svg></span>
+          <strong>Answer from trusted knowledge</strong>
+          <em>Use retrieval and citations.</em>
+          <small>RAG</small>
+        </button>
+        <button type="button" class="pattern" data-pick="workflow" aria-pressed="false">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 9h8M8 12h6M8 15h4"/></svg></span>
+          <strong>Execute a known sequence</strong>
+          <em>Use a deterministic workflow.</em>
+          <small>Workflow</small>
+        </button>
+        <button type="button" class="pattern" data-pick="agent" aria-pressed="false">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 5v2M12 17v2M5 12H3M21 12h-2M6.5 6.5l1.4 1.4M16.1 16.1l1.4 1.4M17.5 6.5l-1.4 1.4M7.9 16.1l-1.4 1.4"/></svg></span>
+          <strong>Adapt to changing conditions</strong>
+          <em>Use an agent with bounded tools and stop conditions.</em>
+          <small>Agent</small>
+        </button>
+        <button type="button" class="pattern" data-pick="tools" aria-pressed="false">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3"/><path d="M16 8l-8 8-3 1 1-3 8-8"/></svg></span>
+          <strong>Connect to external tools and data</strong>
+          <em>Use tools, MCP, and a permission you can name.</em>
+          <small>Tools / MCP</small>
+        </button>
+      </div>
+      <div class="rec" id="rec" aria-live="polite">
+        <p class="rec-kicker">Recommendation</p>
+        <p id="rec-title">Start with retrieval.</p>
+        <p id="rec-why">Ground the answer in the docs and cite it. If that is the job, stop.</p>
+        <p id="rec-next">Move up when the job must read or write a live system, or when the path can no longer be written down in advance.</p>
+      </div>
+    </section>
+
+    <section class="block" id="loop">
+      <div class="block-head">
+        <h2>2. Watch the system work</h2>
+        <p class="block-note">Checks, a retry, and a human gate.</p>
+      </div>
+      <p class="loop-kicker">Agentic AI is a loop, not a menu. A known sequence never enters it.</p>
+      <div class="loop-row">
+        <div class="step">
+          <div class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12M6 12h8M6 17h5"/></svg></div>
+          <b>User request</b>
+          <span>The job, in one sentence.</span>
+        </div>
+        <div class="step">
+          <div class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="5"/><path d="M15 15l4 4"/></svg></div>
+          <b>Observe</b>
+          <span>Read the context and what the tools may do.</span>
+        </div>
+        <div class="step">
+          <div class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12H2M22 12h-2"/></svg></div>
+          <b>Decide</b>
+          <span>Choose the tool and name the stop.</span>
+        </div>
+        <div class="step">
+          <div class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 8V5M14.5 9.5l2-2M16 12h3"/></svg></div>
+          <b>Act</b>
+          <span>Call the tool, then do the task.</span>
+        </div>
+        <div class="step">
+          <div class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <b>Verify</b>
+          <span>Check the output and the errors.</span>
+        </div>
+        <div class="step">
+          <div class="diamond" aria-hidden="true"><i></i></div>
+          <b>Needs approval?</b>
+          <span>Money, production, and irreversible writes wait.</span>
+        </div>
+        <div class="step">
+          <div class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 14l4 4 8-10"/></svg></div>
+          <b>Success</b>
+          <span>Deliver the result and keep the trace. If approval does not come, stop.</span>
+        </div>
+      </div>
+      <p class="retry">Retry / continue <span>If it fails, try again or escalate. The loop has to be able to stop.</span></p>
+    </section>
+
+    <section class="block" id="architecture">
+      <div class="block-head">
+        <h2>3. Choose the architecture</h2>
+        <p class="block-note">Different jobs, not a vendor menu.</p>
+      </div>
+      <div class="arch-grid">
+        <a class="arch is-hot" id="arch-rag" href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="6" ry="2.5"/><path d="M6 7v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7"/><path d="M6 12v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5"/></svg></span>
+          <b>RAG</b>
+          <p>Best when the answer has to come from trusted knowledge, with a citation.</p>
+          <small>No memory of its own</small>
+        </a>
+        <a class="arch" id="arch-workflow" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="12" cy="17" r="2"/><path d="M9 8h6M8 10l3 5M16 10l-3 5"/></svg></span>
+          <b>Workflow</b>
+          <p>Best when the sequence is known. Code owns the order. The model fills a slot.</p>
+          <small>Deterministic path</small>
+        </a>
+        <a class="arch" id="arch-agent" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M6 19c.8-2.5 2.8-4 6-4s5.2 1.5 6 4"/></svg></span>
+          <b>Agent</b>
+          <p>Best when the work branches, retries, and must be able to stop. State is the point.</p>
+          <small>Stateful loop</small>
+        </a>
+        <a class="arch" id="arch-tools" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l4-3 3 3-3 4"/><path d="M16.5 8.5L7 18l-3 1 1-3 9.5-9.5"/></svg></span>
+          <b>Tools / MCP</b>
+          <p>Best when the loop must reach a live system. A schema and a permission, not a second copy of the docs.</p>
+          <small>Named tools</small>
+        </a>
+        <a class="arch" href="https://cursor.com/docs/rules" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l7 3v5c0 4.2-2.8 7.2-7 8-4.2-.8-7-3.8-7-8V7z"/></svg></span>
+          <b>Rules / skills</b>
+          <p>Rules are standing orders. A skill is a runbook you load when the task matches.</p>
+          <small>Behavior, not a layer</small>
+        </a>
+        <a class="arch" href="https://platform.openai.com/docs/guides/evals" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V9M10 19V5M15 19v-7M20 19V8"/></svg></span>
+          <b>Evaluation</b>
+          <p>Golden cases before you ship, and again after a meaningful change.</p>
+          <small>Before and after</small>
+        </a>
+      </div>
+      <p class="boundary"><a href="https://a2a-protocol.org/" target="_blank" rel="noopener noreferrer">A2A</a> only when another team owns the next agent. Otherwise stay inside one loop. <a href="https://cursor.com/docs/skills" target="_blank" rel="noopener noreferrer">Skills</a> stay runbooks. <a href="https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop" target="_blank" rel="noopener noreferrer">A person</a> still approves money, production, and irreversible writes.</p>
+    </section>
+
+    <div class="split">
+      <section class="block" id="safely">
+        <div class="block-head">
+          <h2>4. Build safely</h2>
+          <p class="block-note">From the first day, not after the demo.</p>
+        </div>
+        <div class="safe-grid">
+          <div class="safe"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l7 3v5c0 4.2-2.8 7.2-7 8-4.2-.8-7-3.8-7-8V7z"/></svg></span><b>Security boundaries</b><span>Data, identity, network, and what the loop may not touch.</span></div>
+          <div class="safe"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="2.5"/><path d="M10.5 12H20l-2 2M18 12l2-2"/></svg></span><b>Tool permissions</b><span>Least privilege. An allowlist, not a blank key.</span></div>
+          <div class="safe"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="2.5"/><path d="M5 7v10c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V7"/></svg></span><b>Budgets and limits</b><span>Step cap, spend cap, and a way to turn the loop off.</span></div>
+          <div class="safe"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 12h6M15.2 9.2l-4.4 2M15.2 14.8l-4.4-2"/></svg></span><b>Traceability</b><span>Logs, lineage, and the tool path when a case fails.</span></div>
+          <div class="safe"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></span><b>Evaluation</b><span>Before release, after a meaningful change, and while it runs.</span></div>
+          <div class="safe"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><path d="M6 19c.8-2.6 2.8-4 6-4s5.2 1.4 6 4"/></svg></span><b>Human gate</b><span>Risk-based. If approval does not come, the loop stops.</span></div>
+        </div>
+      </section>
+
+      <section class="block" id="prove">
+        <div class="block-head">
+          <h2>5. Prove it works</h2>
+          <p class="block-note">Name the bars. Do not invent them.</p>
+        </div>
+        <ul class="prove prove-grid">
+          <li><b>Task success</b><span>The share of jobs that finished the real task.</span></li>
+          <li><b>Factual accuracy</b><span>Cited answers against the source, not a vibe.</span></li>
+          <li><b>Escalation rate</b><span>How often a person has to take the job back.</span></li>
+          <li><b>Latency</b><span>The slow tail, not the demo.</span></li>
+          <li><b>Cost per task</b><span>Spend for one finished job, including retries.</span></li>
+          <li><b>Failure recovery</b><span>A failed tool call that stops cleanly, or tries once and stops.</span></li>
+        </ul>
+        <p class="outcome">An outcome names the effort it replaced, the accuracy bar, and the cost. Without those three, you have activity.</p>
+      </section>
+    </div>
+
+    <div class="big">
+      <b>The big picture</b>
+      <div class="path">
+        <i>1</i> Choose the pattern
+        <i>2</i> Design the loop
+        <i>3</i> Govern and secure
+        <i>4</i> Prove the value
+      </div>
+    </div>
+
+    <footer class="meta">
+      <div class="version-row">
+        <div class="version" id="version-stamp">v2026.42 · Reviewed 13 Oct 2026 · Next: November 2026</div>
+        <div class="credit">
+          <span>Alex Touvras</span>
+          <a href="https://alextouvras.com">alextouvras.com</a>
+          <span>Delivery · Data · AI automation</span>
+        </div>
+      </div>
+      <p class="changed"><b>Changed</b> The job branches to a workflow, retrieval, or an agent. The loop shows the retry and the human gate. The bars in Prove it are yours to set.</p>
+    </footer>
+  </article>
+  <script>
+    (function () {
+      var copy = document.getElementById("copy-link");
+      if (copy) {
+        copy.addEventListener("click", async function () {
+          var url = window.location.href;
+          try {
+            await navigator.clipboard.writeText(url);
+            copy.textContent = "Copied";
+            setTimeout(function () { copy.textContent = "Copy link"; }, 1400);
+          } catch (e) {
+            window.prompt("Copy this URL:", url);
+          }
+        });
+      }
+
+      var advice = {
+        rag: {
+          title: "Start with retrieval.",
+          why: "Ground the answer in the docs and cite it. If that is the job, stop.",
+          next: "Move up when the job must read or write a live system, or when the path can no longer be written down in advance."
+        },
+        workflow: {
+          title: "Use a workflow.",
+          why: "Code owns the order. The model fills a slot. A fixed path is not an agent.",
+          next: "Move to an agent only when the work branches, retries, and has to be able to stop."
+        },
+        agent: {
+          title: "Use an agent, with a stop.",
+          why: "Bounded tools, an explicit stop, and a person on money, production, and irreversible writes.",
+          next: "Add MCP when those tools must be shared. Add A2A only when another team owns the next agent."
+        },
+        tools: {
+          title: "Name the tool and the permission.",
+          why: "A live read or write needs a schema and an allowlist. Retrieval is not a live system.",
+          next: "One or two calls inside one app can stay direct. MCP is for the same tools serving more than one app."
+        }
+      };
+
+      function select(id) {
+        var item = advice[id];
+        if (!item) return;
+        document.querySelectorAll("[data-pick]").forEach(function (el) {
+          var on = el.getAttribute("data-pick") === id;
+          el.classList.toggle("is-on", on);
+          if (el.tagName === "BUTTON") el.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        document.querySelectorAll("[data-wire]").forEach(function (path) {
+          path.classList.toggle("is-on", path.getAttribute("data-wire") === id);
+        });
+        document.getElementById("rec-title").textContent = item.title;
+        document.getElementById("rec-why").textContent = item.why;
+        document.getElementById("rec-next").textContent = item.next;
+        ["rag", "workflow", "agent", "tools"].forEach(function (key) {
+          var card = document.getElementById("arch-" + key);
+          if (card) card.classList.toggle("is-hot", key === id);
+        });
+      }
+
+      document.querySelectorAll("button[data-pick]").forEach(function (btn) {
+        btn.addEventListener("click", function () { select(btn.getAttribute("data-pick")); });
+      });
+    })();
+  </script>
+  <script type="module">
+/**
+ * Storytelling robot on the field card.
+ *
+ * The character lives in AlexTouvras/storytelling. This page does not vendor
+ * robot.riv. On each visit it resolves main, then loads that commit's file,
+ * the ROBOT contract (artboard, size, view-model names), the host behavior
+ * from AiFieldCard (bubble line, tuck hit box, reduced-motion settle), and
+ * the @rive-app/canvas version that commit was built with.
+ *
+ * https://alextouvras.com/stories/ai-card already draws this robot over an
+ * iframe of the card. When this page is that iframe, it stays out of the way.
+ */
+
+export const STORY_REPO = "AlexTouvras/storytelling";
+
+const FILES = {
+  pkg: "package.json",
+  robot: "src/illustrations/robot.ts",
+  host: "src/components/director/AiFieldCard.tsx",
+  riv: "src/illustrations/robot.riv",
+};
+
+/** Used only when a file from that commit cannot be read. */
+export const FALLBACK_RUNTIME = "2.43.1";
+
+export const FALLBACK_ROBOT = {
+  name: "Robot",
+  stateMachine: "Robot",
+  width: 400,
+  height: 400,
+  props: {
+    line: "line",
+    presence: "presence",
+    poke: "poke",
+    settle: "settle",
+  },
+};
+
+export const FALLBACK_HOST = {
+  line: "This card is which layer to use, and which to leave out.",
+  settleMs: 1400,
+  padTop: 80,
+  padRight: 16,
+  padBottom: 16,
+  hit: {
+    parked: { cx: 0.88, cy: 0.76, bw: 0.2, bh: 0.24 },
+    present: { cx: 0.5, cy: 0.55, bw: 0.38, bh: 0.46 },
+  },
+};
+
+export function storyFileUrl(ref, filePath) {
+  return `https://raw.githubusercontent.com/${STORY_REPO}/${ref}/${filePath}`;
+}
+
+export function canvasRuntimeVersion(pkg) {
+  const raw = pkg?.dependencies?.["@rive-app/canvas"];
+  if (typeof raw !== "string") return null;
+  const match = raw.match(/(\d+\.\d+\.\d+)/);
+  return match ? match[1] : null;
+}
+
+function sliceObject(source, start) {
+  let i = start;
+  while (i < source.length && /\s/.test(source[i])) i += 1;
+  if (source[i] !== "{") return null;
+  let depth = 0;
+  let quote = null;
+  for (let j = i; j < source.length; j += 1) {
+    const c = source[j];
+    if (quote) {
+      if (c === "\\") {
+        j += 1;
+        continue;
+      }
+      if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === "`") {
+      quote = c;
+      continue;
+    }
+    if (c === "{") depth += 1;
+    else if (c === "}") {
+      depth -= 1;
+      if (depth === 0) return source.slice(i, j + 1);
+    }
+  }
+  return null;
+}
+
+function pickString(source, key) {
+  const match = source.match(new RegExp("(?:^|[\\s,{])" + key + "\\s*:\\s*\"([^\"\\\\]*)\""));
+  return match ? match[1] : null;
+}
+
+function pickNumber(source, key) {
+  const match = source.match(new RegExp("(?:^|[\\s,{])" + key + "\\s*:\\s*(\\d+(?:\\.\\d+)?)"));
+  return match ? Number(match[1]) : null;
+}
+
+function stripBlockComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, "");
+}
+
+/** Artboard name, state machine, size, and view-model keys from `export const ROBOT`. */
+export function parseRobotContract(source) {
+  if (typeof source !== "string") return null;
+  source = stripBlockComments(source);
+  const at = source.search(/export const ROBOT\s*=/);
+  if (at < 0) return null;
+  const eq = source.indexOf("=", at);
+  if (eq < 0) return null;
+  const body = sliceObject(source, eq + 1);
+  if (!body) return null;
+  const propsAt = body.indexOf("props:");
+  const props = propsAt < 0 ? null : sliceObject(body, propsAt + "props:".length);
+  if (!props) return null;
+  const contract = {
+    name: pickString(body, "name"),
+    stateMachine: pickString(body, "stateMachine"),
+    width: pickNumber(body, "width"),
+    height: pickNumber(body, "height"),
+    props: {
+      line: pickString(props, "line"),
+      presence: pickString(props, "presence"),
+      poke: pickString(props, "poke"),
+      settle: pickString(props, "settle"),
+    },
+  };
+  if (!contract.name || !contract.stateMachine) return null;
+  if (!contract.width || !contract.height) return null;
+  if (!contract.props.line || !contract.props.presence || !contract.props.poke || !contract.props.settle) {
+    return null;
+  }
+  return contract;
+}
+
+/** Bubble line, settle time, and tuck hit box from AiFieldCard. */
+export function parseCardHost(source) {
+  if (typeof source !== "string") return null;
+  const line = source.match(/const CARD_LINE = "([^"\\]*)"/);
+  const settleMs = source.match(/const SETTLE_MS = (\d+)/);
+  const padTop = source.match(/const padTop = (\d+)/);
+  const padRight = source.match(/const padRight = (\d+)/);
+  const padBottom = source.match(/const padBottom = (\d+)/);
+  const cx = source.match(/const cx = parked \? ([\d.]+) : ([\d.]+)/);
+  const cy = source.match(/const cy = parked \? ([\d.]+) : ([\d.]+)/);
+  const bw = source.match(/const bw = parked \? ([\d.]+) : ([\d.]+)/);
+  const bh = source.match(/const bh = parked \? ([\d.]+) : ([\d.]+)/);
+  if (!line || !settleMs || !padTop || !padRight || !padBottom || !cx || !cy || !bw || !bh) return null;
+  const host = {
+    line: line[1],
+    settleMs: Number(settleMs[1]),
+    padTop: Number(padTop[1]),
+    padRight: Number(padRight[1]),
+    padBottom: Number(padBottom[1]),
+    hit: {
+      parked: { cx: Number(cx[1]), cy: Number(cy[1]), bw: Number(bw[1]), bh: Number(bh[1]) },
+      present: { cx: Number(cx[2]), cy: Number(cy[2]), bw: Number(bw[2]), bh: Number(bh[2]) },
+    },
+  };
+  if (!host.line || host.settleMs < 1) return null;
+  return host;
+}
+
+export async function currentStorySha() {
+  try {
+    const headers = { Accept: "application/vnd.github+json" };
+    if (typeof window === "undefined") headers["User-Agent"] = "agentic-ai-field-card";
+    const res = await fetch(`https://api.github.com/repos/${STORY_REPO}/commits/main`, { headers });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return typeof data.sha === "string" && data.sha ? data.sha : null;
+  } catch {
+    return null;
+  }
+}
+
+function framed() {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
+
+function reducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function safeVm(instance) {
+  try {
+    return instance?.viewModelInstance ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchText(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${res.status} ${url}`);
+  return res.text();
+}
+
+async function fetchBuffer(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${res.status} ${url}`);
+  return res.arrayBuffer();
+}
+
+function loadRuntime(version) {
+  const base = `https://cdn.jsdelivr.net/npm/@rive-app/canvas@${version}`;
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = `${base}/rive.js`;
+    script.async = true;
+    script.onload = () => {
+      const api = window.rive;
+      if (!api?.Rive || !api.RuntimeLoader) {
+        reject(new Error("Rive runtime did not load"));
+        return;
+      }
+      api.RuntimeLoader.setWasmUrl(`${base}/rive.wasm`);
+      resolve(api);
+    };
+    script.onerror = () => reject(new Error(`Rive runtime ${version} failed to load`));
+    document.head.appendChild(script);
+  });
+}
+
+function mountChrome(host) {
+  const style = document.createElement("style");
+  style.textContent = `
+    .field-robot {
+      pointer-events: none;
+      position: fixed;
+      z-index: 20;
+      left: 0;
+    }
+    .field-robot canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      vertical-align: top;
+    }
+    .field-robot-hit {
+      position: fixed;
+      z-index: 21;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: transparent;
+    }
+    .field-robot-hit:focus-visible {
+      outline: 2px solid #245a7a;
+      outline-offset: 2px;
+    }
+    .field-robot-presence {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media print {
+      .field-robot, .field-robot-hit, .field-robot-presence { display: none !important; }
+    }
+  `;
+  const layer = document.createElement("div");
+  layer.className = "field-robot";
+  layer.id = "field-robot";
+  layer.dataset.testid = "rive-robot";
+  layer.style.top = `${host.padTop}px`;
+  layer.style.right = `${host.padRight}px`;
+  layer.style.bottom = `${host.padBottom}px`;
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  layer.appendChild(canvas);
+
+  const hit = document.createElement("button");
+  hit.type = "button";
+  hit.className = "field-robot-hit";
+  hit.id = "field-robot-hit";
+  hit.dataset.testid = "robot-hit";
+  hit.hidden = true;
+  hit.setAttribute("aria-label", "Tuck the robot into the corner");
+
+  const presence = document.createElement("p");
+  presence.className = "field-robot-presence";
+  presence.id = "field-robot-presence";
+  presence.dataset.testid = "robot-presence";
+  presence.textContent = "—";
+
+  document.head.appendChild(style);
+  document.body.append(layer, hit, presence);
+  return { layer, canvas, hit, presence };
+}
+
+function placeHit(hit, host, robot, where) {
+  const boxW = window.innerWidth - host.padRight;
+  const boxH = window.innerHeight - host.padTop - host.padBottom;
+  const scale = Math.min(boxW / robot.width, boxH / robot.height);
+  const w = robot.width * scale;
+  const h = robot.height * scale;
+  const x = window.innerWidth - host.padRight - w;
+  const y = window.innerHeight - host.padBottom - h;
+  const box = where === "parked" ? host.hit.parked : host.hit.present;
+  hit.style.left = `${x + (box.cx - box.bw / 2) * w}px`;
+  hit.style.top = `${y + (box.cy - box.bh / 2) * h}px`;
+  hit.style.width = `${box.bw * w}px`;
+  hit.style.height = `${box.bh * h}px`;
+}
+
+async function mount() {
+  const sha = (await currentStorySha()) || "main";
+  const ref = sha;
+  const [pkgText, robotText, hostText, riv] = await Promise.all([
+    fetchText(storyFileUrl(ref, FILES.pkg)).catch(() => null),
+    fetchText(storyFileUrl(ref, FILES.robot)).catch(() => null),
+    fetchText(storyFileUrl(ref, FILES.host)).catch(() => null),
+    fetchBuffer(storyFileUrl(ref, FILES.riv)),
+  ]);
+
+  let runtime = FALLBACK_RUNTIME;
+  if (pkgText) {
+    try {
+      runtime = canvasRuntimeVersion(JSON.parse(pkgText)) || FALLBACK_RUNTIME;
+    } catch {
+      runtime = FALLBACK_RUNTIME;
+    }
+  }
+  const robot = (robotText && parseRobotContract(robotText)) || FALLBACK_ROBOT;
+  const host = (hostText && parseCardHost(hostText)) || FALLBACK_HOST;
+
+  let api;
+  try {
+    api = await loadRuntime(runtime);
+  } catch (err) {
+    if (runtime === FALLBACK_RUNTIME) throw err;
+    api = await loadRuntime(FALLBACK_RUNTIME);
+  }
+
+  const { layer, canvas, hit, presence } = mountChrome(host);
+  layer.dataset.storySha = sha;
+
+  await new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
+  });
+
+  const ratio = () => Math.min(window.devicePixelRatio || 1, 2);
+  let instance = null;
+  let settleTimer = null;
+
+  const resize = () => instance?.resizeDrawingSurfaceToCanvas(ratio());
+  const observer = new ResizeObserver(() => resize());
+  observer.observe(layer);
+
+  const settle = () => {
+    if (!instance || !reducedMotion()) return;
+    instance.play();
+    if (settleTimer !== null) window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => instance?.pause(), host.settleMs);
+  };
+
+  const readPresence = () => {
+    const value = safeVm(instance)?.enum(robot.props.presence)?.value;
+    return value ? String(value) : "";
+  };
+
+  const sync = () => {
+    const where = readPresence();
+    presence.textContent = where || "—";
+    placeHit(hit, host, robot, where);
+    hit.hidden = false;
+    hit.setAttribute("aria-label", where === "parked" ? "Bring the robot back" : "Tuck the robot into the corner");
+  };
+
+  hit.addEventListener("click", () => {
+    const trigger = safeVm(instance)?.trigger(robot.props.poke);
+    if (!trigger) return;
+    trigger.trigger();
+    instance?.play();
+    if (reducedMotion()) settle();
+  });
+
+  instance = new api.Rive({
+    canvas,
+    buffer: riv,
+    artboard: robot.name,
+    stateMachine: robot.stateMachine,
+    autoplay: true,
+    autoBind: true,
+    layout: new api.Layout({
+      fit: api.Fit.Contain,
+      alignment: api.Alignment.BottomRight,
+    }),
+    onLoad: () => {
+      resize();
+      const vm = safeVm(instance);
+      const line = vm?.string(robot.props.line);
+      if (line) line.value = host.line;
+      if (!reducedMotion()) instance.play();
+      else {
+        vm?.trigger(robot.props.settle)?.trigger();
+        settle();
+      }
+      sync();
+      window.setInterval(sync, 200);
+      window.addEventListener("resize", sync);
+    },
+    onLoadError: () => {
+      layer.remove();
+      hit.remove();
+      presence.remove();
+      console.warn("Field-card robot failed to load.");
+    },
+  });
+}
+
+if (typeof document !== "undefined" && !framed()) {
+  mount().catch((err) => {
+    console.warn("Field-card robot unavailable.", err);
+    document.getElementById("field-robot")?.remove();
+    document.getElementById("field-robot-hit")?.remove();
+    document.getElementById("field-robot-presence")?.remove();
+  });
+}
+
+  </script>
+</body>
+</html>
