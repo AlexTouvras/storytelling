@@ -52,13 +52,11 @@ export const FIELD_CARDS = [
       TUCK_LINE,
     ],
     sections: [
-      // The h1 breaks with <br> and no space, so its text reads "startwith".
-      { heading: "Don't startwith an agent.", line: "This card is which layer to use, and which to leave out." },
-      { heading: "1. Choose the right pattern", line: "Name the job first. Most jobs stop before an agent." },
-      { heading: "2. Watch the system work", line: "Observe, decide, act, verify. The loop must be able to stop." },
-      { heading: "3. Choose the architecture", line: "These do different jobs. Pick by the job, not the vendor." },
-      { heading: "4. Build safely", line: "If you cannot stop it, you do not ship it." },
-      { heading: "5. Prove it works", line: "Set the bar for accuracy and cost before you claim a win." },
+      { heading: "Analytics is a stack, not a dashboard.", line: "This card is when a number is real enough to use." },
+      { heading: "From question to decision", line: "Name the question and the grain before the tool." },
+      { heading: "Quality, governance and reconciliation", line: "If the gap has no named cause, do not publish it." },
+      { heading: "Credit risk analytics", line: "A lower count is not the outcome. Name what should change." },
+      { heading: "The building blocks", line: "The tool is a lane. Add one only if the decision needs it." },
     ],
   },
   {
