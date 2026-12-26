@@ -23,7 +23,7 @@ describe("field card section lines", () => {
   });
 
   it("keeps each card's blocks distinct, including headings the sheets share", () => {
-    const shared = "Problem → use → example";
+    const shared = "Always on";
     const lines = FIELD_CARDS.map((card) => sectionLine(card, shared)).filter(Boolean);
     expect(lines.length).toBeGreaterThan(1);
     expect(new Set(lines).size).toBe(lines.length);
