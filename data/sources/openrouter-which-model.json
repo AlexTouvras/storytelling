@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-02",
+  "fetched_at": "2027-01-01",
   "source_url": "https://openrouter.ai/api/v1/models",
   "note": "Trimmed extract of the curated catalog rows. Prompt and completion are USD per token. Overrides are the catalog's long-prompt rates. Cache, batch, image, audio, and web-search prices were not copied. Benchmarks are Artificial Analysis indices as carried on the catalog response.",
   "models": [
@@ -19,7 +19,7 @@
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 59.1,
+        "intelligence_index": 55,
         "coding_index": null,
         "agentic_index": null
       }
@@ -40,7 +40,7 @@
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 44.2,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -61,7 +61,7 @@
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 54.7,
+        "intelligence_index": 52,
         "coding_index": null,
         "agentic_index": null
       }
@@ -82,7 +82,7 @@
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 50,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -109,7 +109,7 @@
         ]
       },
       "benchmarks": {
-        "intelligence_index": 56.9,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -136,7 +136,7 @@
         ]
       },
       "benchmarks": {
-        "intelligence_index": 54.7,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -152,13 +152,13 @@
       ],
       "tools": true,
       "pricing": {
-        "prompt": "0.000005",
-        "completion": "0.00003",
+        "prompt": "0.0000055",
+        "completion": "0.000033",
         "overrides": [
           {
             "min_prompt_tokens": 272000,
-            "prompt": "0.00001",
-            "completion": "0.000045"
+            "prompt": "0.000011",
+            "completion": "0.0000495"
           }
         ]
       },
@@ -190,7 +190,7 @@
         ]
       },
       "benchmarks": {
-        "intelligence_index": 32.2,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -217,7 +217,7 @@
         ]
       },
       "benchmarks": {
-        "intelligence_index": 27.9,
+        "intelligence_index": 24,
         "coding_index": null,
         "agentic_index": null
       }
@@ -244,7 +244,7 @@
         ]
       },
       "benchmarks": {
-        "intelligence_index": 23.8,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -271,7 +271,7 @@
         ]
       },
       "benchmarks": {
-        "intelligence_index": 35.4,
+        "intelligence_index": 34,
         "coding_index": null,
         "agentic_index": null
       }
@@ -298,7 +298,7 @@
         ]
       },
       "benchmarks": {
-        "intelligence_index": 31,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -316,12 +316,12 @@
       ],
       "tools": true,
       "pricing": {
-        "prompt": "0.000000825",
-        "completion": "0.000004125",
+        "prompt": "0.00000165",
+        "completion": "0.00000825",
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 30.7,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -336,12 +336,12 @@
       ],
       "tools": true,
       "pricing": {
-        "prompt": "0.000000051",
-        "completion": "0.000000567",
+        "prompt": "0.00000013",
+        "completion": "0.00000059",
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": null,
+        "intelligence_index": 25,
         "coding_index": null,
         "agentic_index": null
       }
@@ -355,8 +355,8 @@
       ],
       "tools": true,
       "pricing": {
-        "prompt": "0.00000012",
-        "completion": "0.00000017",
+        "prompt": "0.00000009",
+        "completion": "0.00000018",
         "overrides": []
       },
       "benchmarks": {
@@ -374,12 +374,12 @@
       ],
       "tools": true,
       "pricing": {
-        "prompt": "0.000000111",
-        "completion": "0.0000043",
+        "prompt": "0.00000132",
+        "completion": "0.00000396",
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 23.1,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -393,12 +393,12 @@
       ],
       "tools": true,
       "pricing": {
-        "prompt": "0.000000888188",
-        "completion": "0.0000015082",
+        "prompt": "0.0000013",
+        "completion": "0.0000026",
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 20.8,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -415,11 +415,11 @@
       "tools": true,
       "pricing": {
         "prompt": "0.000000192",
-        "completion": "0.000016",
+        "completion": "0.0000159",
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 17.4,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -440,7 +440,7 @@
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 33.7,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -461,7 +461,7 @@
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 20.1,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -475,12 +475,12 @@
       ],
       "tools": true,
       "pricing": {
-        "prompt": "0.0000000699",
-        "completion": "0.0000014",
+        "prompt": "0.0000000774",
+        "completion": "0.000001554",
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 31.6,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -496,12 +496,12 @@
       ],
       "tools": true,
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.0000005",
+        "prompt": "0.000000075",
+        "completion": "0.00000025",
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 27.7,
+        "intelligence_index": 26,
         "coding_index": null,
         "agentic_index": null
       }
@@ -523,7 +523,7 @@
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 29.9,
+        "intelligence_index": 27,
         "coding_index": null,
         "agentic_index": null
       }
@@ -545,7 +545,7 @@
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 26.8,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -588,7 +588,7 @@
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 19,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -609,7 +609,7 @@
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 4.6,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
@@ -623,12 +623,12 @@
       ],
       "tools": true,
       "pricing": {
-        "prompt": "0.0000005",
-        "completion": "0.00000215",
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
         "overrides": []
       },
       "benchmarks": {
-        "intelligence_index": 11.8,
+        "intelligence_index": null,
         "coding_index": null,
         "agentic_index": null
       }
